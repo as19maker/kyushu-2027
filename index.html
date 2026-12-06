@@ -28,7 +28,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
+      line-height: 1.68;
       padding-bottom: 64px;
     }
 
@@ -50,7 +50,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Subtle floating mountain & mist layers */
     .hero-bg-layer {
       position: absolute;
       inset: 0;
@@ -94,7 +93,7 @@
     }
 
     .container {
-      max-width: 940px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 0 16px;
     }
@@ -128,26 +127,32 @@
     }
 
     /* Sticky Navigation Tabs */
-    .tabs {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 14px 0 10px;
+    .tabs-wrapper {
       position: sticky;
       top: 0;
-      background: rgba(246, 245, 240, 0.95);
-      backdrop-filter: blur(6px);
+      background: rgba(246, 245, 240, 0.96);
+      backdrop-filter: blur(8px);
       z-index: 20;
       border-bottom: 1px solid var(--border);
+      padding: 12px 0 10px;
     }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
 
     .tab-btn {
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--ink-muted);
-      padding: 8px 15px;
+      padding: 7px 14px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
@@ -166,9 +171,14 @@
       box-shadow: 0 2px 6px rgba(78, 94, 77, 0.22);
     }
 
+    .tab-btn.day-tab.active {
+      background: #5B6E59;
+      border-color: #5B6E59;
+    }
+
     .panel {
       display: none;
-      margin-top: 18px;
+      margin-top: 20px;
       animation: panelFade 0.25s ease-out;
     }
 
@@ -217,14 +227,46 @@
       color: var(--ink-muted);
     }
 
-    /* Day Cards */
-    .day-card {
+    .quick-day-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .quick-day-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .quick-day-card:hover {
+      background: var(--sage-tint);
+      border-color: var(--sage);
+    }
+
+    .quick-day-card strong {
+      display: block;
+      color: var(--sage-dark);
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .quick-day-card span {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Detailed Single-Day View */
+    .day-hero-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 2px 6px rgba(44, 47, 43, 0.03);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 3px 10px rgba(44, 47, 43, 0.04);
     }
 
     .day-header {
@@ -232,21 +274,29 @@
       justify-content: space-between;
       align-items: flex-start;
       flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid var(--surface-soft);
     }
 
+    .day-kicker {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sage);
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
     .day-title {
-      font-size: 1.08rem;
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--ink);
     }
 
     .day-tag {
-      font-size: 0.78rem;
-      padding: 3px 10px;
+      font-size: 0.8rem;
+      padding: 4px 12px;
       border-radius: 999px;
       background: var(--sage-tint);
       color: var(--sage-dark);
@@ -258,34 +308,123 @@
       color: #7B6334;
     }
 
-    .timeline {
-      list-style: none;
+    .drive-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface-soft);
+      padding: 11px 14px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .drive-strip span strong {
+      color: var(--sage-dark);
+    }
+
+    .detail-timeline {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 16px;
     }
 
-    .timeline li {
-      display: grid;
-      grid-template-columns: 76px 1fr;
-      gap: 10px;
-      font-size: 0.92rem;
+    .stop-block {
+      border-left: 3px solid var(--sage-tint);
+      padding-left: 14px;
+      position: relative;
     }
 
-    .time-slot {
+    .stop-block:hover {
+      border-left-color: var(--sage);
+    }
+
+    .stop-time-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .time-pill {
+      font-size: 0.78rem;
       font-weight: 700;
-      color: var(--sage-dark);
-      font-size: 0.84rem;
-      padding-top: 2px;
+      background: var(--sage-dark);
+      color: #FFF;
+      padding: 2px 9px;
+      border-radius: 6px;
     }
 
-    .day-note {
-      margin-top: 12px;
-      background: var(--surface-soft);
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+    .stop-heading {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stop-body {
+      font-size: 0.9rem;
       color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .stop-tips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .tip-badge {
+      background: var(--sand-tint);
+      color: #7B6334;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .tip-badge.warn {
+      background: var(--warn-tint);
+      color: var(--warn);
+    }
+
+    .inline-map-link {
+      color: var(--sage-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .inline-map-link:hover {
+      text-decoration: underline;
+    }
+
+    .day-footer-box {
+      margin-top: 20px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nav-step-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-step-btn:hover {
+      background: var(--sage-tint);
+      border-color: var(--sage);
     }
 
     /* Filter Chips & Spot Grid */
@@ -430,6 +569,27 @@
       color: var(--sage-dark);
     }
 
+    .timeline-simple {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline-simple li {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .time-slot {
+      font-weight: 700;
+      color: var(--sage-dark);
+      font-size: 0.84rem;
+      padding-top: 2px;
+    }
+
     .check-item {
       display: flex;
       align-items: flex-start;
@@ -468,8 +628,9 @@
     }
 
     @media (max-width: 600px) {
-      .timeline li { grid-template-columns: 1fr; gap: 2px; }
+      .timeline-simple li { grid-template-columns: 1fr; gap: 2px; }
       h1 { font-size: 1.32rem; }
+      .day-hero-card { padding: 16px; }
     }
   </style>
 </head>
@@ -493,16 +654,26 @@
     </div>
   </header>
 
-  <main class="container">
-    <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="overview">總覽與住宿</button>
-      <button class="tab-btn" data-tab="itinerary">每日行程動線</button>
-      <button class="tab-btn" data-tab="spots">咖啡・麵包・食堂</button>
-      <button class="tab-btn" data-tab="souvenirs">伴手禮與在地選物</button>
-      <button class="tab-btn" data-tab="checklist">行前檢核與筆記</button>
-    </nav>
+  <div class="tabs-wrapper">
+    <div class="container">
+      <nav class="tabs" role="tablist">
+        <button class="tab-btn active" data-tab="overview">總覽與住宿</button>
+        <button class="tab-btn day-tab" data-tab="day1">Day 1</button>
+        <button class="tab-btn day-tab" data-tab="day2">Day 2</button>
+        <button class="tab-btn day-tab" data-tab="day3">Day 3</button>
+        <button class="tab-btn day-tab" data-tab="day4">Day 4</button>
+        <button class="tab-btn day-tab" data-tab="day5">Day 5</button>
+        <button class="tab-btn day-tab" data-tab="day6">Day 6</button>
+        <button class="tab-btn day-tab" data-tab="day7">Day 7</button>
+        <button class="tab-btn" data-tab="spots">咖啡・麵包・食堂</button>
+        <button class="tab-btn" data-tab="souvenirs">伴手禮</button>
+        <button class="tab-btn" data-tab="checklist">檢核與筆記</button>
+      </nav>
+    </div>
+  </div>
 
-    <!-- Tab 1: Overview & Lodging -->
+  <main class="container">
+    <!-- Tab: Overview -->
     <section id="overview" class="panel active">
       <div class="summary-grid">
         <div class="stay-card">
@@ -523,104 +694,489 @@
       </div>
 
       <div class="checklist-box">
-        <h3>避人潮路線設計邏輯（為什麼這樣排最順？）</h3>
-        <ul class="timeline">
+        <h3>避人潮路線設計邏輯</h3>
+        <ul class="timeline-simple">
           <li><span class="time-slot">平日搶先</span><span><strong>北阿蘇 2 晚</strong>：大觀峰、草千里、道之驛阿蘇在平日人車最少，住宿房價也最友善。</span></li>
           <li><span class="time-slot">連假躲山</span><span><strong>南阿蘇連住 3 晚</strong>：連假高峰不跨縣市拉車，每天只在南阿蘇方圓 15 分鐘生活圈散步買麵包。</span></li>
           <li><span class="time-slot">順向收尾</span><span><strong>下山進市區</strong>：走新阿蘇大橋路線回熊本市區僅約 50 分鐘，停好車後不再開車進市區塞車。</span></li>
         </ul>
       </div>
+
+      <div class="checklist-box">
+        <h3>每日快速跳轉</h3>
+        <div class="quick-day-grid">
+          <div class="quick-day-card" data-jump="day1"><strong>Day 1｜抵達與進山</strong><span>熊本取車 ➔ 北阿蘇入住與在地食堂</span></div>
+          <div class="quick-day-card" data-jump="day2"><strong>Day 2｜北阿蘇草原日</strong><span>大觀峰 ➔ 草千里 ➔ 門前町咖啡</span></div>
+          <div class="quick-day-card" data-jump="day3"><strong>Day 3｜轉場南阿蘇</strong><span>早晨麵包 ➔ 超市大採買 ➔ 入住木屋</span></div>
+          <div class="quick-day-card" data-jump="day4"><strong>Day 4｜湧水與週五烘焙</strong><span>湧澤津水源 ➔ 道之驛 ➔ DACCO 咖啡</span></div>
+          <div class="quick-day-card" data-jump="day5"><strong>Day 5｜連假慢活留白</strong><span>手作貝果 ➔ 週末限定點心 ➔ 木屋放空</span></div>
+          <div class="quick-day-card" data-jump="day6"><strong>Day 6｜下山進熊本市區</strong><span>丸太珈琲 ➔ 子飼商店街 ➔ 路面電車散步</span></div>
+          <div class="quick-day-card" data-jump="day7"><strong>Day 7｜市區收尾返程</strong><span>補齊伴手禮 ➔ 加滿油機場還車</span></div>
+        </div>
+      </div>
     </section>
 
-    <!-- Tab 2: Daily Itinerary -->
-    <section id="itinerary" class="panel">
-      <article class="day-card">
+    <!-- Tab: Day 1 -->
+    <section id="day1" class="panel">
+      <article class="day-hero-card">
         <div class="day-header">
-          <div class="day-title">Day 1｜抵達熊本 ➔ 北阿蘇入住</div>
-          <span class="day-tag">平日節奏・車程約 55 分</span>
+          <div>
+            <div class="day-kicker">DAY 1・住宿：北阿蘇（第 1 晚）</div>
+            <h2 class="day-title">抵達熊本 ➔ 沿途補給 ➔ 北阿蘇入住</h2>
+          </div>
+          <span class="day-tag">平日節奏・適應右駕</span>
         </div>
-        <ul class="timeline">
-          <li><span class="time-slot">午後</span><span>熊本機場／市區取車，順路在超市或道之驛補給飲用水、水果與零食。</span></li>
-          <li><span class="time-slot">傍晚</span><span>抵達北阿蘇（阿蘇市／內牧周邊）辦理入住，確認免費車位。</span></li>
-          <li><span class="time-slot">晚餐</span><span>阿蘇市區在地食堂（如 <strong>Nakata</strong> 家庭料理／炸豬排）輕鬆用餐，早點休息調時差。</span></li>
-        </ul>
-      </article>
 
-      <article class="day-card">
-        <div class="day-header">
-          <div class="day-title">Day 2｜北阿蘇破火山口草原與門前町散步</div>
-          <span class="day-tag">平日節奏・最佳看景日</span>
+        <div class="drive-strip">
+          <span>🚗 <strong>總車程</strong>：約 55 分鐘（約 38 km）</span>
+          <span>🛣️ <strong>主要路線</strong>：國道 57 號（沿途好開、路況單純）</span>
+          <span>🅿️ <strong>停車重點</strong>：確認北阿蘇旅宿平面車位</span>
         </div>
-        <ul class="timeline">
-          <li><span class="time-slot">上午</span><span>趁人少上 <strong>大觀峰</strong> 看 360 度破火山口視野，順走ミルクロード草原公路。</span></li>
-          <li><span class="time-slot">中午</span><span>前往 <strong>草千里（草千里之濱）</strong> 散步看火山口湖與草原，可順道在 <strong>Kusasenri Coffee Roastery</strong> 喝杯咖啡。</span></li>
-          <li><span class="time-slot">下午</span><span>下山逛 <strong>阿蘇門前町商店街</strong>，去 <strong>aso coffee shop</strong> 歇腳；麵包控可順繞內牧 <strong>Bakery Genki</strong>（留意 komeko 週三公休）。</span></li>
-          <li><span class="time-slot">晚餐</span><span>阿蘇市區居酒屋或超市採買回住處輕鬆吃。</span></li>
-        </ul>
-        <div class="day-note">💡 避人潮重點：大觀峰與草千里在連假高峰時段會非常塞，排在平日體感最舒服。</div>
-      </article>
 
-      <article class="day-card">
+        <div class="detail-timeline">
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">13:30 – 14:30</span>
+              <span class="stop-heading">熊本機場／市區租車櫃檯取車</span>
+            </div>
+            <p class="stop-body">核對車身外觀、確認 ETC 卡片已插入且亮綠燈、設定導航語言與第一站目的地；出發前先在車上調整好後照鏡與座椅。</p>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">15:00 – 15:40</span>
+              <span class="stop-heading">大津／立野周邊超市或便利商店補給</span>
+            </div>
+            <p class="stop-body">上山進阿蘇盆地前，順路在國道 57 號沿線大型超市採買 2 公升瓶裝水、優格、無糖茶、水果與隔天早晨簡易點心。</p>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">16:30 – 17:30</span>
+              <span class="stop-heading">北阿蘇旅宿辦理入住（阿蘇市／內牧／宮地周邊）</span>
+            </div>
+            <p class="stop-body">停妥車輛、放下行李稍作休息，傍晚可在旅宿周邊散步看阿蘇五岳晚霞。</p>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">18:30 – 20:00</span>
+              <span class="stop-heading">晚餐：Nakata（なかた）或阿蘇市區在地食堂</span>
+            </div>
+            <p class="stop-body">阿蘇山區晚上營業的餐廳不多，第一晚直接鎖定營業至 20:30 的家庭洋食／定食食堂，輕鬆吃飽早點休息。</p>
+            <div class="stop-tips">
+              <span class="tip-badge">營業至 20:30（週二休）</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=Nakata+1351+Kurokawa+Aso" target="_blank" rel="noopener">開啟 Nakata 地圖 ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="day-footer-box">
+          <button class="nav-step-btn" data-jump="overview">← 返回總覽</button>
+          <button class="nav-step-btn" data-jump="day2">下一天：Day 2 北阿蘇草原日 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab: Day 2 -->
+    <section id="day2" class="panel">
+      <article class="day-hero-card">
         <div class="day-header">
-          <div class="day-title">Day 3｜北阿蘇 ➔ 南阿蘇山林木屋</div>
+          <div>
+            <div class="day-kicker">DAY 2・住宿：北阿蘇（第 2 晚・連住不換房）</div>
+            <h2 class="day-title">破火山口草原公路 ➔ 草千里 ➔ 門前町慢步</h2>
+          </div>
+          <span class="day-tag">平日最佳看景日</span>
+        </div>
+
+        <div class="drive-strip">
+          <span>🚗 <strong>總車程</strong>：約 1 小時 15 分（環狀短程移動）</span>
+          <span>🛣️ <strong>主要路線</strong>：ミルクロード（縣道 339 號）➔ 阿蘇全景線</span>
+          <span>💨 <strong>穿搭提醒</strong>：草原與山頂風大，備防風外套</span>
+        </div>
+
+        <div class="detail-timeline">
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">08:30 – 09:15</span>
+              <span class="stop-heading">早晨咖啡：aso coffee shop</span>
+            </div>
+            <p class="stop-body">早上八點即開門的獨立咖啡館，先喝一杯手沖或拿鐵醒腦，避開觀光團時段。</p>
+            <div class="stop-tips">
+              <span class="tip-badge">08:00–20:00（週一休）</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=aso+coffee+shop+Kumamoto" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">09:40 – 11:00</span>
+              <span class="stop-heading">大觀峰展望台＆ミルクロード草原公路</span>
+            </div>
+            <p class="stop-body">趁平日上午能見度最好且停車場空曠時上外輪山，沿平緩步道走到展望台俯瞰整個阿蘇破火山口與阿蘇五岳（涅槃像）。</p>
+            <div class="stop-tips">
+              <span class="tip-badge">平日免排車位</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E8%A6%B3%E5%B3%B0+%E9%98%BF%E8%98%87" target="_blank" rel="noopener">開啟大觀峰地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">11:30 – 13:30</span>
+              <span class="stop-heading">草千里之濱散步 ➔ Kusasenri Coffee Roastery</span>
+            </div>
+            <p class="stop-body">沿阿蘇全景線開上草千里，在遼闊草原與火山口湖邊散步拍照；隨後進旁邊的自家烘焙咖啡館點杯單品咖啡配草原景致（午餐可在周邊簡餐或內牧食堂解決）。</p>
+            <div class="stop-tips">
+              <span class="tip-badge">每日 10:00–17:00</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=Kusasenri+Coffee+Roastery" target="_blank" rel="noopener">開啟咖啡館地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">14:30 – 16:30</span>
+              <span class="stop-heading">阿蘇門前町商店街散步 ➔ 內牧 Bakery Genki 買麵包</span>
+            </div>
+            <p class="stop-body">走訪水基巡禮小徑與木造老店鋪，順路繞去內牧的 Bakery Genki 挑隔天早餐麵包；傍晚可去「道の駅阿蘇」逛逛在地農產與澤西牛乳點心。</p>
+            <div class="stop-tips">
+              <span class="tip-badge warn">留意：komeko 週三公休</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=Bakery+Genki+Uchinomaki+Aso" target="_blank" rel="noopener">開啟 Bakery Genki 地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">18:00 – 20:00</span>
+              <span class="stop-heading">晚餐：阿蘇市區在地食堂或超市熟食回房休息</span>
+            </div>
+            <p class="stop-body">若中午吃得較飽，晚上可直接在阿蘇市區超市買在地便當、沙拉、優格與水果回房輕鬆吃。</p>
+          </div>
+        </div>
+
+        <div class="day-footer-box">
+          <button class="nav-step-btn" data-jump="day1">← 上一天：Day 1</button>
+          <button class="nav-step-btn" data-jump="day3">下一天：Day 3 轉場南阿蘇 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab: Day 3 -->
+    <section id="day3" class="panel">
+      <article class="day-hero-card">
+        <div class="day-header">
+          <div>
+            <div class="day-kicker">DAY 3・住宿：南阿蘇山林木屋（第 1 晚）</div>
+            <h2 class="day-title">北阿蘇退房 ➔ 超市大採買 ➔ 入住南阿蘇木屋</h2>
+          </div>
           <span class="day-tag gw">轉場南阿蘇・車程約 30 分</span>
         </div>
-        <ul class="timeline">
-          <li><span class="time-slot">上午</span><span>北阿蘇悠閒退房，先去 <strong>Richmonde</strong>（07:00 開門）或 <strong>AIÜEO</strong> 買剛出爐麵包與咖啡，順遊週四營業的 <strong>komeko</strong>。</span></li>
-          <li><span class="time-slot">中午</span><span>往南阿蘇移動（約 30 分鐘），午餐可選 <strong>minaaso MARUDEN</strong> 或南阿蘇在地食堂。</span></li>
-          <li><span class="time-slot">下午</span><span><strong>關鍵補給</strong>：進木屋前先去南阿蘇超市買好未來兩晚的早餐食材、咖啡豆、水果與點心，隨後入住南阿蘇木屋。</span></li>
-        </ul>
-      </article>
 
-      <article class="day-card">
-        <div class="day-header">
-          <div class="day-title">Day 4｜南阿蘇烘焙坊與湧水散步</div>
-          <span class="day-tag gw">連住不換房</span>
+        <div class="drive-strip">
+          <span>🚗 <strong>總車程</strong>：約 30～40 分鐘（約 24 km）</span>
+          <span>🛒 <strong>今日核心任務</strong>：進木屋前完成未來兩晚糧食補給</span>
+          <span>🏡 <strong>住宿節奏</strong>：接下來連住 3 晚不換房</span>
         </div>
-        <ul class="timeline">
-          <li><span class="time-slot">上午</span><span>睡到自然醒，在木屋手沖咖啡吃早餐；出發去 <strong>白川水源</strong> 或更清幽的 <strong>湧澤津水源</strong> 散步取水。</span></li>
-          <li><span class="time-slot">中午</span><span>逛 <strong>道の駅 あそ望の郷くぎの</strong> 看南阿蘇五岳視野、買在地農產。</span></li>
-          <li><span class="time-slot">下午</span><span>巡禮週五有開的特色店：<strong>DACCO bread+cafe</strong>（僅週二～五營業！）、<strong>MERUKORO PAN-KOUBOU</strong> 或 <strong>天然酵母パンの店ラヴィ</strong>，傍晚回木屋放空。</span></li>
-        </ul>
-        <div class="day-note">💡 營業日提醒：DACCO bread+cafe 週六日公休，建議排在週五造訪。</div>
-      </article>
 
-      <article class="day-card">
-        <div class="day-header">
-          <div class="day-title">Day 5｜南阿蘇純慢活留白日</div>
-          <span class="day-tag gw">連假高峰・零趕路策略</span>
-        </div>
-        <ul class="timeline">
-          <li><span class="time-slot">上午</span><span>避開幹道車潮，10:00 開門時段去 <strong>Bagel · One</strong> 買貝果、<strong>Chamitsulle BAKES&amp;HERBS</strong> 或 <strong>ai cafe</strong>（僅週末營業）。</span></li>
-          <li><span class="time-slot">中午</span><span>南阿蘇周邊簡單午餐（如 <strong>高原の華</strong> 或 <strong>OFUKURO-TEI</strong>），不進排隊名店。</span></li>
-          <li><span class="time-slot">下午</span><span>回山林木屋看書、喝咖啡、休息；若想兜風可往人少的山都町／美里町方向看梯田。</span></li>
-        </ul>
-      </article>
+        <div class="detail-timeline">
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">08:30 – 10:00</span>
+              <span class="stop-heading">北阿蘇悠閒退房 ➔ 順買 Richmonde 麵包或 komeko 米點心</span>
+            </div>
+            <p class="stop-body">退房前可先去 07:00 開門的老牌麵包店 Richmonde 或 AIÜEO 外帶咖啡；若前一天遇到週三公休的 komeko，今天（週四）10:00 開門剛好順訪。</p>
+            <div class="stop-tips">
+              <span class="tip-badge">komeko 週四 10:00 營業</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=komeko+Ichinomiyamachi+Miyaji+Aso" target="_blank" rel="noopener">開啟 komeko 地圖 ↗</a>
+            </div>
+          </div>
 
-      <article class="day-card">
-        <div class="day-header">
-          <div class="day-title">Day 6｜南阿蘇 ➔ 熊本市區（子飼商店街附近）</div>
-          <span class="day-tag gw">進城收尾・車程約 50 分</span>
-        </div>
-        <ul class="timeline">
-          <li><span class="time-slot">上午</span><span>南阿蘇退房，可在 <strong>丸太珈琲 MARUTA COFFEE 南阿蘇店</strong> 喝杯出發咖啡再下山。</span></li>
-          <li><span class="time-slot">中午</span><span>走新阿蘇大橋路線下山回熊本市區（約 50 分鐘），午餐可在市區找定食或拉麵。</span></li>
-          <li><span class="time-slot">下午</span><span>抵達子飼商店街附近住宿停好車，切換步行／路面電車模式逛 <strong>子飼商店街</strong>、上下通或採買藥妝雜貨。</span></li>
-        </ul>
-      </article>
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">11:30 – 13:30</span>
+              <span class="stop-heading">移動至南阿蘇 ➔ 午餐：minaaso MARUDEN 或 高原の華</span>
+            </div>
+            <p class="stop-body">往南開約 30 分鐘進入南阿蘇山麓。午餐推薦預約制的時令創作料理 minaaso MARUDEN，或主打在地蔬菜的鄉土定食「高原の華」。</p>
+            <div class="stop-tips">
+              <span class="tip-badge">建議提前預約 MARUDEN</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=minaaso+MARUDEN+Minamiaso" target="_blank" rel="noopener">開啟 MARUDEN 地圖 ↗</a>
+            </div>
+          </div>
 
-      <article class="day-card">
-        <div class="day-header">
-          <div class="day-title">Day 7｜熊本市區收尾 ➔ 返程</div>
-          <span class="day-tag">預留還車與連假車流緩衝</span>
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">14:00 – 15:00</span>
+              <span class="stop-heading">關鍵補給：南阿蘇生鮮超市大採買</span>
+            </div>
+            <p class="stop-body">為避開連假高峰晚上出門找餐廳排隊，今天下午在南阿蘇超市一次買齊：<strong>未來兩天早餐（吐司、雞蛋、優格、牛奶）、咖啡豆／濾掛、水果、零食與可簡單加熱的木屋晚餐食材</strong>。</p>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">15:30 – 18:00</span>
+              <span class="stop-heading">入住南阿蘇山林木屋・傍晚放空</span>
+            </div>
+            <p class="stop-body">辦理入住、把食材放進冰箱，確認廚房器具與熱水壺位置；傍晚在木屋陽台或窗邊泡茶看山林天色漸暗。</p>
+          </div>
         </div>
-        <ul class="timeline">
-          <li><span class="time-slot">上午</span><span>從容退房，依航班時間預留加滿油（Regular）與機場還車手續時間，搭機返程。</span></li>
-        </ul>
+
+        <div class="day-footer-box">
+          <button class="nav-step-btn" data-jump="day2">← 上一天：Day 2</button>
+          <button class="nav-step-btn" data-jump="day4">下一天：Day 4 湧水與週五烘焙 →</button>
+        </div>
       </article>
     </section>
 
-    <!-- Tab 3: Spots -->
+    <!-- Tab: Day 4 -->
+    <section id="day4" class="panel">
+      <article class="day-hero-card">
+        <div class="day-header">
+          <div>
+            <div class="day-kicker">DAY 4・住宿：南阿蘇山林木屋（第 2 晚・連住）</div>
+            <h2 class="day-title">湧水森林散步 ➔ 道之驛 ➔ 平日限定烘焙咖啡</h2>
+          </div>
+          <span class="day-tag gw">連假前夕・零換房壓力</span>
+        </div>
+
+        <div class="drive-strip">
+          <span>🚗 <strong>總車程</strong>：約 35 分鐘（全部在南阿蘇生活圈內）</span>
+          <span>💧 <strong>攜帶建議</strong>：帶空水瓶去水源裝天然湧水回木屋手沖咖啡</span>
+          <span>🥐 <strong>今日必去</strong>：DACCO bread+cafe（六日公休）</span>
+        </div>
+
+        <div class="detail-timeline">
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">08:30 – 10:00</span>
+              <span class="stop-heading">木屋晨間手沖咖啡＆自製早餐</span>
+            </div>
+            <p class="stop-body">不用趕退房時間，在安靜的山林空氣裡手沖咖啡、吃前一天買好的麵包與優格。</p>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">10:15 – 11:30</span>
+              <span class="stop-heading">白川水源 或 湧澤津水源（清幽森林小徑）</span>
+            </div>
+            <p class="stop-body">白川水源水質清澈甘甜，適合裝一瓶湧水帶回木屋泡咖啡；若想更安靜避開人群，可改去樹林包圍的「湧澤津水源」散步。</p>
+            <div class="stop-tips">
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=%E7%99%BD%E5%B7%9D%E6%B0%B4%E6%BA%90+%E5%8D%97%E9%98%BF%E8%98%87" target="_blank" rel="noopener">白川水源地圖 ↗</a>
+              <span>・</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=%E6%B9%A7%E6%B2%A2%E6%B4%A5%E6%B0%B4%E6%BA%90" target="_blank" rel="noopener">湧澤津水源地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">11:45 – 13:30</span>
+              <span class="stop-heading">道の駅 あそ望の郷くぎの（午餐＆農產直賣所）</span>
+            </div>
+            <p class="stop-body">擁有正面眺望阿蘇五岳的草地與木棧道，可在直賣所買新鮮草莓、番茄、高菜漬與手作便當或蕎麥麵午餐。</p>
+            <div class="stop-tips">
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=%E9%81%93%E3%81%AE%E9%A7%85+%E3%81%82%E3%81%9D%E6%9C%9B%E3%81%AE%E9%83%B7%E3%81%8F%E3%81%8E%E3%81%AE" target="_blank" rel="noopener">開啟道之驛地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">14:00 – 16:30</span>
+              <span class="stop-heading">週五烘焙巡禮：DACCO bread+cafe ＆ 石窯麵包坊</span>
+            </div>
+            <p class="stop-body">先去僅週二至週五營業的 <strong>DACCO bread+cafe</strong> 喝午後咖啡配麵包；接著順路去 <strong>MERUKORO PAN-KOUBOU</strong> 或 <strong>天然酵母パンの店ラヴィ</strong> 買隔天早餐歐包。</p>
+            <div class="stop-tips">
+              <span class="tip-badge warn">DACCO 僅週二～五 11:00–17:00</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=DACCO+bread+cafe+Minamiaso" target="_blank" rel="noopener">開啟 DACCO 地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">17:00 – 晚間</span>
+              <span class="stop-heading">回南阿蘇木屋休息・自在晚餐</span>
+            </div>
+            <p class="stop-body">太陽下山前回到木屋，用買回來的食材簡單料理或享用在地熟食，徹底享受安靜山夜。</p>
+          </div>
+        </div>
+
+        <div class="day-footer-box">
+          <button class="nav-step-btn" data-jump="day3">← 上一天：Day 3</button>
+          <button class="nav-step-btn" data-jump="day5">下一天：Day 5 連假慢活留白 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab: Day 5 -->
+    <section id="day5" class="panel">
+      <article class="day-hero-card">
+        <div class="day-header">
+          <div>
+            <div class="day-kicker">DAY 5・住宿：南阿蘇山林木屋（第 3 晚・連住）</div>
+            <h2 class="day-title">連假高峰零趕路：手作貝果 ➔ 週末點心 ➔ 木屋留白</h2>
+          </div>
+          <span class="day-tag gw">連假高峰・純慢活日</span>
+        </div>
+
+        <div class="drive-strip">
+          <span>🚗 <strong>總車程</strong>：約 20～30 分鐘（避開幹道車潮）</span>
+          <span>🥯 <strong>採買策略</strong>：10:00 開門時段出發，中午過後回木屋休息</span>
+          <span>🌿 <strong>備選兜風</strong>：若想看景可往人少的山都町／美里町梯田</span>
+        </div>
+
+        <div class="detail-timeline">
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">09:45 – 11:30</span>
+              <span class="stop-heading">早鳥出動：Bagel · One 貝果 ＆ 週末限定甜點小鋪</span>
+            </div>
+            <p class="stop-body">趁連假遊客還在往大景點移動時，10:00 開門就先去 <strong>Bagel · One</strong> 挑剛出爐貝果；接著順訪週末限定營業的 <strong>Chamitsulle BAKES&amp;HERBS</strong>（草本茶與點心）或 <strong>ai cafe</strong>。</p>
+            <div class="stop-tips">
+              <span class="tip-badge">Bagel · One 10:00 開門</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=Bagel+One+Minamiaso" target="_blank" rel="noopener">開啟 Bagel · One 地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">12:00 – 13:30</span>
+              <span class="stop-heading">午餐：OFUKURO-TEI（おふくろ亭）或 高原の華</span>
+            </div>
+            <p class="stop-body">選在河陽一帶的家常午間食堂簡單用餐，不進需要久候的觀光客名店。</p>
+            <div class="stop-tips">
+              <span class="tip-badge">OFUKURO-TEI 12:00–14:00（週二休）</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=OFUKURO-TEI+Minamiaso" target="_blank" rel="noopener">開啟地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">14:00 – 17:30</span>
+              <span class="stop-heading">下午留白：回山林木屋放空（或山都町梯田短程兜風）</span>
+            </div>
+            <p class="stop-body">連假下午正是外部車流最多的時段，最舒服的玩法是直接回到木屋看書、聽音樂、吃貝果配草本茶；若精神很好想開車兜風，可往南切約 35 分鐘到幾乎沒有觀光客的<strong>山都町／美里町</strong>看梯田與古石橋。</p>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">18:00 – 晚間</span>
+              <span class="stop-heading">整理行李・木屋最後一晚休息</span>
+            </div>
+            <p class="stop-body">把冷藏食材清空、將這幾天在阿蘇買的咖啡豆與農產收進行李箱，隔天輕鬆下山。</p>
+          </div>
+        </div>
+
+        <div class="day-footer-box">
+          <button class="nav-step-btn" data-jump="day4">← 上一天：Day 4</button>
+          <button class="nav-step-btn" data-jump="day6">下一天：Day 6 下山進熊本市區 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab: Day 6 -->
+    <section id="day6" class="panel">
+      <article class="day-hero-card">
+        <div class="day-header">
+          <div>
+            <div class="day-kicker">DAY 6・住宿：熊本市區（子飼商店街附近・第 1 晚）</div>
+            <h2 class="day-title">南阿蘇退房 ➔ 下山進城 ➔ 熊本市區步行慢逛</h2>
+          </div>
+          <span class="day-tag gw">進城收尾・車程約 50 分</span>
+        </div>
+
+        <div class="drive-strip">
+          <span>🚗 <strong>總車程</strong>：約 50 分鐘（約 36 km）</span>
+          <span>🛣️ <strong>主要路線</strong>：國道 325 號（新阿蘇大橋）➔ 國道 57 號進市區</span>
+          <span>🚋 <strong>市區交通</strong>：停好車後改用步行＋熊本市電（路面電車）</span>
+        </div>
+
+        <div class="detail-timeline">
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">09:30 – 11:00</span>
+              <span class="stop-heading">南阿蘇退房 ➔ 丸太珈琲 MARUTA COFFEE 南阿蘇店</span>
+            </div>
+            <p class="stop-body">退房後先去原木建築的丸太珈琲（10:00 開門），面對山景喝杯下山前的咖啡，順便看看有沒有想帶走的咖啡豆。</p>
+            <div class="stop-tips">
+              <span class="tip-badge">每日 10:00–18:00</span>
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=MARUTA+COFFEE+%E5%8D%97%E9%98%BF%E8%98%87" target="_blank" rel="noopener">開啟丸太珈琲地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">11:15 – 12:15</span>
+              <span class="stop-heading">經新阿蘇大橋下山返回熊本市區</span>
+            </div>
+            <p class="stop-body">順向往西開回熊本市區，約 50 分鐘即可抵達子飼商店街一帶；中午可先在市區吃熊本拉麵、勝烈亭炸豬排或在地定食。</p>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">14:30 – 18:00</span>
+              <span class="stop-heading">市區住宿 Check-in ➔ 子飼商店街＆上下通採買</span>
+            </div>
+            <p class="stop-body">把車停進住宿車位後就不再開車，散步逛充滿昭和生活感的<strong>子飼商店街</strong>，再搭路面電車前往上下通商店街、鶴屋百貨地下街補齊藥妝與伴手禮。</p>
+            <div class="stop-tips">
+              <a class="inline-map-link" href="https://www.google.com/maps/search/?api=1&query=%E5%AD%90%E9%A3%BC%E5%95%86%E5%BA%97%E8%A1%97+%E7%86%8A%E6%9C%AC" target="_blank" rel="noopener">開啟子飼商店街地圖 ↗</a>
+            </div>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">18:30 – 20:30</span>
+              <span class="stop-heading">晚餐：熊本市區居酒屋或在地鄉土料理</span>
+            </div>
+            <p class="stop-body">最後一晚不用開車，兩人都能輕鬆小酌，品嚐赤牛料理、辛子蓮根或熊本在地食堂美食。</p>
+          </div>
+        </div>
+
+        <div class="day-footer-box">
+          <button class="nav-step-btn" data-jump="day5">← 上一天：Day 5</button>
+          <button class="nav-step-btn" data-jump="day7">下一天：Day 7 市區收尾返程 →</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab: Day 7 -->
+    <section id="day7" class="panel">
+      <article class="day-hero-card">
+        <div class="day-header">
+          <div>
+            <div class="day-kicker">DAY 7・行程收尾與返程</div>
+            <h2 class="day-title">熊本市區晨間散步 ➔ 加滿油還車 ➔ 前往機場</h2>
+          </div>
+          <span class="day-tag">預留連假車流緩衝</span>
+        </div>
+
+        <div class="drive-strip">
+          <span>⛽ <strong>還車提醒</strong>：機場周邊加油站加滿 Regular（保留收據）</span>
+          <span>⏰ <strong>時間緩衝</strong>：建議比平常多預留 30 分鐘應對連假車流</span>
+        </div>
+
+        <div class="detail-timeline">
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">上午</span>
+              <span class="stop-heading">從容退房・市區最後咖啡或伴手禮補貨</span>
+            </div>
+            <p class="stop-body">依航班時間安排早晨節奏，若時間充裕可在市區喝杯咖啡或順路買點心帶上飛機。</p>
+          </div>
+
+          <div class="stop-block">
+            <div class="stop-time-row">
+              <span class="time-pill">起飛前 2.5 小時</span>
+              <span class="stop-heading">加滿油 ➔ 租車營業所還車 ➔ 搭接駁車至航廈</span>
+            </div>
+            <p class="stop-body">還車時結算 ETC 過路費、確認車內隨身物品與證件無遺漏，搭乘租車公司接駁車前往航廈辦理登機。</p>
+          </div>
+        </div>
+
+        <div class="day-footer-box">
+          <button class="nav-step-btn" data-jump="day6">← 上一天：Day 6</button>
+          <button class="nav-step-btn" data-jump="overview">回到總覽頁 ↺</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Tab: Spots -->
     <section id="spots" class="panel">
       <div class="filter-bar">
         <button class="filter-chip active" data-filter="all">全部推薦 (20)</button>
@@ -836,7 +1392,7 @@
       </div>
     </section>
 
-    <!-- Tab 4: Souvenirs -->
+    <!-- Tab: Souvenirs -->
     <section id="souvenirs" class="panel">
       <div class="souvenir-grid">
         <div class="souvenir-card">
@@ -895,7 +1451,7 @@
       </div>
     </section>
 
-    <!-- Tab 5: Checklist & Memo -->
+    <!-- Tab: Checklist & Memo -->
     <section id="checklist" class="panel">
       <div class="checklist-box">
         <h3>訂房與連假執行檢核表（自動儲存在本機瀏覽器）</h3>
@@ -915,16 +1471,24 @@
   </main>
 
   <script>
-    // Tab switching
-    const tabBtns = document.querySelectorAll('.tab-btn');
-    const panels = document.querySelectorAll('.panel');
-    tabBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        tabBtns.forEach(b => b.classList.remove('active'));
-        panels.forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(btn.dataset.tab).classList.add('active');
-      });
+    function switchToTab(tabId) {
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const panels = document.querySelectorAll('.panel');
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      panels.forEach(p => p.classList.toggle('active', p.id === tabId));
+      const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (activeBtn) {
+        activeBtn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchToTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('[data-jump]').forEach(el => {
+      el.addEventListener('click', () => switchToTab(el.dataset.jump));
     });
 
     // Spot filtering
