@@ -29,18 +29,72 @@
       background-color: var(--bg);
       color: var(--ink);
       line-height: 1.65;
-      padding-bottom: 56px;
+      padding-bottom: 64px;
     }
 
+    /* Animated Hero Header */
     header {
-      background: linear-gradient(135deg, #4E5E4D 0%, #6E806D 100%);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(125deg, #3F4E3E 0%, #5D705C 48%, #7C8D76 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 14s ease infinite;
       color: #FAF9F5;
-      padding: 28px 20px 24px;
+      padding: 36px 20px 30px;
       border-bottom: 3px solid var(--sand);
     }
 
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Subtle floating mountain & mist layers */
+    .hero-bg-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .mist-orb {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0) 70%);
+      animation: floatOrb 11s ease-in-out infinite;
+    }
+
+    .mist-orb.orb1 { width: 280px; height: 280px; top: -90px; right: -40px; }
+    .mist-orb.orb2 { width: 220px; height: 220px; bottom: -80px; left: 8%; animation-delay: -4s; }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-14px) translateX(12px) scale(1.06); }
+    }
+
+    .ridge-svg {
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 100%;
+      height: 54px;
+      opacity: 0.22;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      animation: fadeSlideUp 0.7s ease-out both;
+    }
+
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
     .container {
-      max-width: 920px;
+      max-width: 940px;
       margin: 0 auto;
       padding: 0 16px;
     }
@@ -49,37 +103,40 @@
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
 
     .badge {
       font-size: 0.78rem;
-      padding: 3px 10px;
+      padding: 3px 11px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(4px);
       letter-spacing: 0.03em;
     }
 
     h1 {
-      font-size: 1.55rem;
+      font-size: 1.62rem;
       font-weight: 700;
       letter-spacing: 0.02em;
       margin-bottom: 6px;
     }
 
     .subtitle {
-      font-size: 0.92rem;
-      opacity: 0.9;
+      font-size: 0.93rem;
+      opacity: 0.92;
     }
 
+    /* Sticky Navigation Tabs */
     .tabs {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding: 14px 0 8px;
+      padding: 14px 0 10px;
       position: sticky;
       top: 0;
-      background: var(--bg);
+      background: rgba(246, 245, 240, 0.95);
+      backdrop-filter: blur(6px);
       z-index: 20;
       border-bottom: 1px solid var(--border);
     }
@@ -97,24 +154,37 @@
       transition: all 0.18s ease;
     }
 
+    .tab-btn:hover {
+      border-color: var(--sage);
+      color: var(--sage-dark);
+    }
+
     .tab-btn.active {
       background: var(--sage-dark);
       color: #FFF;
       border-color: var(--sage-dark);
+      box-shadow: 0 2px 6px rgba(78, 94, 77, 0.22);
     }
 
     .panel {
       display: none;
       margin-top: 18px;
+      animation: panelFade 0.25s ease-out;
     }
 
     .panel.active {
       display: block;
     }
 
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Overview Cards */
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
       gap: 12px;
       margin-bottom: 18px;
     }
@@ -127,9 +197,7 @@
       padding: 14px 16px;
     }
 
-    .stay-card.peak {
-      border-left-color: var(--sand);
-    }
+    .stay-card.peak { border-left-color: var(--sand); }
 
     .stay-dates {
       font-size: 0.8rem;
@@ -149,6 +217,7 @@
       color: var(--ink-muted);
     }
 
+    /* Day Cards */
     .day-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -219,6 +288,7 @@
       color: var(--ink-muted);
     }
 
+    /* Filter Chips & Spot Grid */
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
@@ -281,6 +351,7 @@
       padding: 3px 8px;
       border-radius: 6px;
       display: inline-block;
+      margin: 4px 0;
     }
 
     .spot-desc {
@@ -296,10 +367,55 @@
       align-self: flex-start;
     }
 
-    .spot-link:hover {
-      text-decoration: underline;
+    .spot-link:hover { text-decoration: underline; }
+
+    /* Souvenir / Omiyage Cards */
+    .souvenir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 12px;
     }
 
+    .souvenir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--sand);
+      border-radius: 12px;
+      padding: 15px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .souvenir-tag {
+      font-size: 0.75rem;
+      color: #7B6334;
+      background: var(--sand-tint);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .souvenir-check {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--sage-dark);
+      font-weight: 600;
+      margin-top: 6px;
+      cursor: pointer;
+    }
+
+    .souvenir-check input {
+      accent-color: var(--sage-dark);
+      width: 15px;
+      height: 15px;
+    }
+
+    /* Checklist & Memo */
     .checklist-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -340,7 +456,7 @@
 
     .memo-area {
       width: 100%;
-      min-height: 130px;
+      min-height: 140px;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 12px;
@@ -353,13 +469,20 @@
 
     @media (max-width: 600px) {
       .timeline li { grid-template-columns: 1fr; gap: 2px; }
-      h1 { font-size: 1.3rem; }
+      h1 { font-size: 1.32rem; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container">
+    <div class="hero-bg-layer" aria-hidden="true">
+      <div class="mist-orb orb1"></div>
+      <div class="mist-orb orb2"></div>
+      <svg class="ridge-svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <path d="M0,95 C180,45 340,105 540,55 C740,10 920,85 1200,35 L1200,120 L0,120 Z" fill="#FAF9F5"></path>
+      </svg>
+    </div>
+    <div class="container hero-content">
       <div class="badge-row">
         <span class="badge">2027/04/27（二）– 05/03（一）</span>
         <span class="badge">兩人自駕・慢活避人潮版</span>
@@ -372,18 +495,20 @@
 
   <main class="container">
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="itinerary">每日動線與住宿</button>
-      <button class="tab-btn" data-tab="spots">咖啡・麵包・食堂清單</button>
-      <button class="tab-btn" data-tab="checklist">行前與黃金週備忘</button>
+      <button class="tab-btn active" data-tab="overview">總覽與住宿</button>
+      <button class="tab-btn" data-tab="itinerary">每日行程動線</button>
+      <button class="tab-btn" data-tab="spots">咖啡・麵包・食堂</button>
+      <button class="tab-btn" data-tab="souvenirs">伴手禮與在地選物</button>
+      <button class="tab-btn" data-tab="checklist">行前檢核與筆記</button>
     </nav>
 
-    <!-- Tab 1: Itinerary -->
-    <section id="itinerary" class="panel active">
+    <!-- Tab 1: Overview & Lodging -->
+    <section id="overview" class="panel active">
       <div class="summary-grid">
         <div class="stay-card">
           <div class="stay-dates">04/27（二）– 04/29（四）｜2 晚（日本平日）</div>
           <div class="stay-title">北阿蘇（阿蘇市・內牧・宮地周邊）</div>
-          <div class="stay-desc">趁連假前平日把大觀峰、草千里、阿蘇門前町走完；建議選素泊まり商旅或景觀旅宿。</div>
+          <div class="stay-desc">趁連假前平日把大觀峰、草千里、阿蘇門前町走完；建議選素泊まり商旅或景觀旅宿，避開一泊二食。</div>
         </div>
         <div class="stay-card peak">
           <div class="stay-dates">04/29（四）– 05/02（日）｜3 晚（連假高峰）</div>
@@ -397,6 +522,18 @@
         </div>
       </div>
 
+      <div class="checklist-box">
+        <h3>避人潮路線設計邏輯（為什麼這樣排最順？）</h3>
+        <ul class="timeline">
+          <li><span class="time-slot">平日搶先</span><span><strong>04/27–04/29 北阿蘇</strong>：大觀峰、草千里、道之驛阿蘇在連假前平日人車最少，住宿房價也最友善。</span></li>
+          <li><span class="time-slot">連假躲山</span><span><strong>04/29–05/02 南阿蘇連住 3 晚</strong>：黃金週高峰不跨縣市拉車（不去日田、不遠征天草），每天只在南阿蘇方圓 15 分鐘生活圈散步買麵包。</span></li>
+          <li><span class="time-slot">順向收尾</span><span><strong>05/02 下山進市區</strong>：走新阿蘇大橋路線回熊本市區僅約 50 分鐘，停好車後不再開車進市區塞車。</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Tab 2: Daily Itinerary -->
+    <section id="itinerary" class="panel">
       <article class="day-card">
         <div class="day-header">
           <div class="day-title">Day 1｜04/27（二）抵達熊本 ➔ 北阿蘇入住</div>
@@ -417,7 +554,7 @@
         <ul class="timeline">
           <li><span class="time-slot">上午</span><span>趁平日人少上 <strong>大觀峰</strong> 看 360 度破火山口視野，順走ミルクロード草原公路。</span></li>
           <li><span class="time-slot">中午</span><span>前往 <strong>草千里（草千里之濱）</strong> 散步看火山口湖與草原，可順道在 <strong>Kusasenri Coffee Roastery</strong> 喝杯咖啡。</span></li>
-          <li><span class="time-slot">下午</span><span>下山逛 <strong>阿蘇門前町商店街</strong>，去 <strong>komeko</strong> 買點心或 <strong>aso coffee shop</strong> 歇腳；麵包控可順繞內牧 <strong>Bakery Genki</strong>。</span></li>
+          <li><span class="time-slot">下午</span><span>下山逛 <strong>阿蘇門前町商店街</strong>，去 <strong>aso coffee shop</strong> 歇腳；麵包控可順繞內牧 <strong>Bakery Genki</strong>（留意 komeko 週三公休）。</span></li>
           <li><span class="time-slot">晚餐</span><span>阿蘇市區居酒屋或超市採買回住處輕鬆吃。</span></li>
         </ul>
         <div class="day-note">💡 避人潮重點：大觀峰與草千里在 04/30 後會非常塞，排在週三平日體感最舒服。</div>
@@ -429,7 +566,7 @@
           <span class="day-tag gw">國定假日・車程約 30 分</span>
         </div>
         <ul class="timeline">
-          <li><span class="time-slot">上午</span><span>北阿蘇悠閒退房，可先去 <strong>Richmonde</strong>（07:00 開門）或 <strong>AIÜEO</strong> 買剛出爐麵包與咖啡。</span></li>
+          <li><span class="time-slot">上午</span><span>北阿蘇悠閒退房，先去 <strong>Richmonde</strong>（07:00 開門）或 <strong>AIÜEO</strong> 買剛出爐麵包與咖啡，順遊週四營業的 <strong>komeko</strong>。</span></li>
           <li><span class="time-slot">中午</span><span>往南阿蘇移動（約 30 分鐘），午餐可選 <strong>minaaso MARUDEN</strong> 或南阿蘇在地食堂。</span></li>
           <li><span class="time-slot">下午</span><span><strong>關鍵補給</strong>：進木屋前先去南阿蘇超市買好未來兩晚的早餐食材、咖啡豆、水果與點心，隨後入住南阿蘇木屋。</span></li>
         </ul>
@@ -483,7 +620,7 @@
       </article>
     </section>
 
-    <!-- Tab 2: Spots -->
+    <!-- Tab 3: Spots -->
     <section id="spots" class="panel">
       <div class="filter-bar">
         <button class="filter-chip active" data-filter="all">全部推薦 (20)</button>
@@ -699,7 +836,66 @@
       </div>
     </section>
 
-    <!-- Tab 3: Checklist -->
+    <!-- Tab 4: Souvenirs -->
+    <section id="souvenirs" class="panel">
+      <div class="souvenir-grid">
+        <div class="souvenir-card">
+          <div>
+            <span class="souvenir-tag">阿蘇・烘焙咖啡豆</span>
+            <div class="spot-name" style="margin-top:6px;">自家焙煎咖啡豆（aso coffee shop / 草千里 / 丸太珈琲）</div>
+            <p class="spot-desc" style="margin-top:4px;">阿蘇湧水沖煮與烘焙的單品豆，包裝輕巧不佔行李重量，帶回台灣手沖最有旅行記憶點。</p>
+          </div>
+          <label class="souvenir-check"><input type="checkbox" data-key="s1" /><span>加入採買目標</span></label>
+        </div>
+
+        <div class="souvenir-card">
+          <div>
+            <span class="souvenir-tag">南阿蘇・草本與花草茶</span>
+            <div class="spot-name" style="margin-top:6px;">南阿蘇草本茶（南阿蘇ティーハウス / Chamitsulle）</div>
+            <p class="spot-desc" style="margin-top:4px;">南阿蘇以無農藥香草聞名，無咖啡因草本茶包很適合晚上放鬆或送禮。</p>
+          </div>
+          <label class="souvenir-check"><input type="checkbox" data-key="s2" /><span>加入採買目標</span></label>
+        </div>
+
+        <div class="souvenir-card">
+          <div>
+            <span class="souvenir-tag">阿蘇・乳製品與甜點</span>
+            <div class="spot-name" style="margin-top:6px;">阿蘇小國澤西牛乳點心／優格（道之驛阿蘇／くぎの）</div>
+            <p class="spot-desc" style="margin-top:4px;">小國澤西牛（ジャージー牛乳）製作的布丁、奶油餅乾或生乳捲，適合在阿蘇木屋當宵夜點心，常溫餅乾可帶回台。</p>
+          </div>
+          <label class="souvenir-check"><input type="checkbox" data-key="s3" /><span>加入採買目標</span></label>
+        </div>
+
+        <div class="souvenir-card">
+          <div>
+            <span class="souvenir-tag">阿蘇・發酵與調味料</span>
+            <div class="spot-name" style="margin-top:6px;">阿蘇高菜漬・柚子胡椒・在地味噌（道之驛直賣所）</div>
+            <p class="spot-desc" style="margin-top:4px;">道之驛「あそ望の郷くぎの」或「道の駅阿蘇」農產直賣所的在地柚子胡椒、手工味噌與乾香菇，日常料理超實用。</p>
+          </div>
+          <label class="souvenir-check"><input type="checkbox" data-key="s4" /><span>加入採買目標</span></label>
+        </div>
+
+        <div class="souvenir-card">
+          <div>
+            <span class="souvenir-tag">熊本市區・經典銘菓</span>
+            <div class="spot-name" style="margin-top:6px;">風雅卷（海苔捲豆菓子）＆ 譽の陣太鼓</div>
+            <p class="spot-desc" style="margin-top:4px;">最後一晚（05/02）在熊本市區上下通或鶴屋百貨地下街一次補齊，海苔酥脆不甜膩、分送親友最體面。</p>
+          </div>
+          <label class="souvenir-check"><input type="checkbox" data-key="s5" /><span>加入採買目標</span></label>
+        </div>
+
+        <div class="souvenir-card">
+          <div>
+            <span class="souvenir-tag">熊本生活感・商店街選物</span>
+            <div class="spot-name" style="margin-top:6px;">子飼商店街・在地乾貨／煎茶／和風雜貨</div>
+            <p class="spot-desc" style="margin-top:4px;">趁最後一晚住在子飼商店街旁，逛逛在地茶行、乾貨鋪與超市，挖掘非觀光客向的生活好物。</p>
+          </div>
+          <label class="souvenir-check"><input type="checkbox" data-key="s6" /><span>加入採買目標</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 5: Checklist & Memo -->
     <section id="checklist" class="panel">
       <div class="checklist-box">
         <h3>訂房與黃金週執行檢核表（自動儲存在本機瀏覽器）</h3>
@@ -746,17 +942,19 @@
       });
     });
 
-    // LocalStorage for Checklist & Memo
-    const checkboxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+    // LocalStorage for Checklist, Souvenirs & Memo
+    const checkboxes = document.querySelectorAll('input[type="checkbox"][data-key]');
     checkboxes.forEach(cb => {
       const key = 'kyushu2027_' + cb.dataset.key;
       if (localStorage.getItem(key) === '1') {
         cb.checked = true;
-        cb.closest('.check-item').classList.add('done');
+        const parentItem = cb.closest('.check-item');
+        if (parentItem) parentItem.classList.add('done');
       }
       cb.addEventListener('change', () => {
         localStorage.setItem(key, cb.checked ? '1' : '0');
-        cb.closest('.check-item').classList.toggle('done', cb.checked);
+        const parentItem = cb.closest('.check-item');
+        if (parentItem) parentItem.classList.toggle('done', cb.checked);
       });
     });
 
