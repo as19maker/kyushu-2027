@@ -1,1881 +1,770 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>九州 7 日慢活自駕手帖</title>
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <meta name="theme-color" content="#354B40">
-  <meta name="robots" content="noindex, nofollow">
-  
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
-  
-  
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>2027 九州熊本・阿蘇 7天6夜慢活自駕手帳</title>
   <style>
     :root {
-      --concrete-bg: #F4F6F8;
-      --slate-dark: #1E252B;
-      --pine-forest: #2A4436;
-      --mist-ocean: #344E5E;
-      --accent-clay: #C0704E;
+      --bg: #F6F5F0;
+      --surface: #FFFFFF;
+      --surface-soft: #EFECE4;
+      --ink: #2C2F2B;
+      --ink-muted: #62685F;
+      --sage: #6E806D;
+      --sage-dark: #4E5E4D;
+      --sage-tint: #E5EAE3;
+      --sand: #C8B58A;
+      --sand-tint: #F4EFE2;
+      --border: #DFDDD3;
+      --warn: #A85C45;
+      --warn-tint: #F8ECE8;
     }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      -webkit-tap-highlight-color: transparent;
-      background-color: var(--concrete-bg);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
-      letter-spacing: -0.01em;
-    }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* ====== 1. 山巒自駕公路動態 (清晰可見) ====== */
-    /* 公路虛線向後飛馳 */
-    @keyframes roadMove {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50px); }
-    }
-    .animate-road {
-      animation: roadMove 0.8s linear infinite;
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 56px;
     }
 
-    /* 車身隨路面微幅顛簸起伏 */
-    @keyframes carBounce {
-      0%, 100% { transform: translateY(0) rotate(0deg); }
-      25% { transform: translateY(-1.5px) rotate(-0.5deg); }
-      75% { transform: translateY(1px) rotate(0.5deg); }
-    }
-    .animate-car {
-      animation: carBounce 0.4s ease-in-out infinite;
+    header {
+      background: linear-gradient(135deg, #4E5E4D 0%, #6E806D 100%);
+      color: #FAF9F5;
+      padding: 28px 20px 24px;
+      border-bottom: 3px solid var(--sand);
     }
 
-    /* 車輪旋轉動態 */
-    @keyframes wheelSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .animate-wheel {
-      animation: wheelSpin 0.35s linear infinite;
-      transform-origin: center;
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
     }
 
-    /* 遠山白雲悠閒飄過 */
-    @keyframes cloudDrift {
-      0% { transform: translateX(110%); }
-      100% { transform: translateX(-120%); }
-    }
-    .animate-cloud-1 {
-      animation: cloudDrift 24s linear infinite;
-    }
-    .animate-cloud-2 {
-      animation: cloudDrift 38s linear infinite 12s;
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
-    /* 暫停所有動畫類別 */
-    .animation-paused * {
-      animation-play-state: paused !important;
+    .badge {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      letter-spacing: 0.03em;
     }
 
-    /* ====== 2. 時間軸發光信標動態 ====== */
-    @keyframes pulseBeacon {
-      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(42, 68, 54, 0.5); }
-      50% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(42, 68, 54, 0); }
-    }
-    .pulse-beacon {
-      animation: pulseBeacon 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    h1 {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
     }
 
-    /* ====== 3. Tab 按鈕選中樣式 ====== */
-    .active-main-tab {
-      background-color: #1E252B !important;
-      color: #FFFFFF !important;
-      box-shadow: 0 4px 12px rgba(30, 37, 43, 0.2);
-    }
-    .active-day-tab {
-      background-color: #2A4436 !important;
-      color: #FFFFFF !important;
-      border-color: #2A4436 !important;
-      box-shadow: 0 4px 14px rgba(42, 68, 54, 0.25);
+    .subtitle {
+      font-size: 0.92rem;
+      opacity: 0.9;
     }
 
-    .concrete-card {
-      background: #FFFFFF;
-      border: 1px solid rgba(226, 232, 240, 0.95);
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
-    }
-    .concrete-card:active {
-      transform: scale(0.99);
-    }
-
-    /* Editorial travel-journal art direction */
-    :root {
-      --concrete-bg: #F2F0E9;
-      --slate-dark: #242B27;
-      --pine-forest: #354F40;
-      --mist-ocean: #667A78;
-      --accent-clay: #B86E50;
-    }
-    body { background: #F2F0E9; color: #292F2A; }
-    #stageHeader {
-      background: linear-gradient(145deg, #26362F 0%, #354B40 58%, #596B5D 100%) !important;
-      border-radius: 0 0 28px 28px;
-      box-shadow: 0 12px 32px rgba(37,49,41,.12);
-    }
-    #stageHeader h1 { letter-spacing: -.045em; font-weight: 750; }
-    #stageHeader .pulse-beacon { animation-duration: 3.8s; }
-    .kyushu-scene {
-      isolation: isolate;
-      background: #C9D0C5;
-      border: 1px solid rgba(255,255,255,.2);
-      box-shadow: inset 0 1px rgba(255,255,255,.25);
-    }
-    .scene-sky {
-      background: linear-gradient(180deg,#C4D0C9 0%,#E0DCCB 72%,#B9C3B2 100%);
-    }
-    .scene-sun {
-      width: 42px; height: 42px; right: 17%; top: 17%;
-      background: #E9D8AF; opacity: .9;
-      box-shadow: 0 0 34px rgba(233,216,175,.28);
-    }
-    .scene-cloud {
-      width: 82px; height: 15px; border-radius: 100px;
-      background: rgba(248,246,232,.45); filter: blur(5px);
-      animation: softCloudDrift 34s ease-in-out infinite alternate;
-    }
-    .scene-cloud-a { left: 28%; top: 24%; }
-    .scene-cloud-b { left: 66%; top: 39%; width: 58px; opacity:.7; animation-duration: 46s; animation-delay: -12s; }
-    .scene-ridge { height: 72%; }
-    .scene-ridge-back { opacity: .8; animation: ridgeDrift 24s ease-in-out infinite alternate; }
-    .scene-ridge-front { height: 47%; animation: ridgeDrift 31s ease-in-out infinite alternate-reverse; }
-    .scene-road {
-      height: 31px;
-      background: linear-gradient(180deg,#626A61 0%,#424B43 100%);
-      border-top: 1px solid rgba(244,236,210,.55);
-    }
-    .scene-road-edge { height: 1px; background: rgba(246,236,205,.6); }
-    .scene-road-dashes {
-      height: 2px;
-      background: repeating-linear-gradient(90deg,transparent 0 28px,#E8D7A5 28px 43px,transparent 43px 69px);
-      opacity: .82;
-      animation: roadGlide 2.8s linear infinite;
-    }
-    .scene-car {
-      width: 112px; bottom: 8px; left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      filter: drop-shadow(0 5px 4px rgba(29,39,32,.2));
-      animation: gentleDrive 4.6s ease-in-out infinite;
-    }
-    .scene-car svg { display:block; width:100%; overflow:visible; }
-    .scene-caption {
-      z-index: 5; display:flex; flex-direction:column; gap:3px;
-      color:#34463B; font-size:9px; font-weight:800; letter-spacing:.14em;
-      text-shadow:0 1px rgba(255,255,255,.25);
-    }
-    .scene-caption-sub { font-size:6px; font-weight:600; letter-spacing:.12em; opacity:.78; }
-    .scene-grain {
-      z-index:6; opacity:.12;
-      background-image: radial-gradient(rgba(40,50,41,.3) .55px, transparent .7px);
-      background-size: 4px 4px; mix-blend-mode:multiply;
-    }
-    @keyframes softCloudDrift { from { transform:translateX(-8px); } to { transform:translateX(18px); } }
-    @keyframes ridgeDrift { from { transform:translateX(-5px); } to { transform:translateX(5px); } }
-    @keyframes roadGlide { from { background-position:0 0; } to { background-position:-69px 0; } }
-    @keyframes gentleDrive {
-      0%,100% { transform:translate(-50%,0) rotate(-.4deg); }
-      50% { transform:translate(-50%,-2px) rotate(.4deg); }
-    }
-    .concrete-card {
-      border-color: #E3DED3;
-      border-radius: 18px;
-      box-shadow: 0 2px 8px rgba(45,49,39,.025);
-      transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
-    }
-    .concrete-card:active { transform: scale(.992); }
-    .active-main-tab {
-      background:#29352E !important;
-      box-shadow:none !important;
-    }
-    .active-day-tab {
-      background:#405D49 !important; border-color:#405D49 !important;
-      box-shadow:none !important;
-    }
-    #searchInput:focus { border-color:#879985; box-shadow:0 0 0 3px rgba(95,120,94,.1); }
-    a, button { -webkit-tap-highlight-color: transparent; }
-    button { transition: background-color .2s ease, transform .2s ease, opacity .2s ease; }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 0 8px;
+      position: sticky;
+      top: 0;
+      background: var(--bg);
+      z-index: 20;
+      border-bottom: 1px solid var(--border);
     }
 
-
-    /* 行程打卡互動：安靜、低彩度，不搶走旅遊內容 */
-    .trip-progress-panel { background: rgba(250,248,242,.96); border: 1px solid #e5e0d5; }
-    .trip-progress-track { height: 5px; background: #e7e5df; border-radius: 99px; overflow: hidden; }
-    .trip-progress-fill { height: 100%; width: 0%; background: #64765b; border-radius: 99px; transition: width .35s ease; }
-    .stop-check { border: 1px solid #d6d3cb; color: #78766e; background: #faf9f6; transition: all .18s ease; }
-    .stop-check.is-done { border-color: #66785e; color: #fff; background: #66785e; }
-    .search-item.stop-is-done { border-color: #cbd5c0 !important; background: #fbfcf9; }
-    .search-item.stop-is-done h4 { color: #6f7768; }
-    .stop-check:active { transform: scale(.96); }
-    @media (prefers-reduced-motion: reduce) { .trip-progress-fill, .stop-check { transition: none; } }
-
-
-    /* 隱私通行碼鎖定遮罩 */
-    #privacyLockOverlay {
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-    }
-    @keyframes shakeError {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
-    .shake-error {
-      animation: shakeError 0.28s ease-in-out;
+    .tab-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
     }
 
+    .tab-btn.active {
+      background: var(--sage-dark);
+      color: #FFF;
+      border-color: var(--sage-dark);
+    }
+
+    .panel {
+      display: none;
+      margin-top: 18px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .stay-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--sage);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+
+    .stay-card.peak {
+      border-left-color: var(--sand);
+    }
+
+    .stay-dates {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--sage-dark);
+      margin-bottom: 4px;
+    }
+
+    .stay-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .stay-desc {
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(44, 47, 43, 0.03);
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+
+    .day-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .day-tag {
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--sage-tint);
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    .day-tag.gw {
+      background: var(--sand-tint);
+      color: #7B6334;
+    }
+
+    .timeline {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .timeline li {
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .time-slot {
+      font-weight: 700;
+      color: var(--sage-dark);
+      font-size: 0.84rem;
+      padding-top: 2px;
+    }
+
+    .day-note {
+      margin-top: 12px;
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .filter-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--sage);
+      color: #FFF;
+      border-color: var(--sage);
+    }
+
+    .spot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 12px;
+    }
+
+    .spot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .spot-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--sage-dark);
+      font-weight: 600;
+    }
+
+    .spot-name {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .spot-hours {
+      font-size: 0.8rem;
+      color: var(--warn);
+      background: var(--warn-tint);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .spot-desc {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .spot-link {
+      font-size: 0.82rem;
+      color: var(--sage-dark);
+      text-decoration: none;
+      font-weight: 600;
+      align-self: flex-start;
+    }
+
+    .spot-link:hover {
+      text-decoration: underline;
+    }
+
+    .checklist-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .checklist-box h3 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: var(--sage-dark);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .check-item:last-child { border-bottom: none; }
+
+    .check-item input {
+      margin-top: 4px;
+      accent-color: var(--sage-dark);
+      width: 16px;
+      height: 16px;
+    }
+
+    .check-item.done span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .memo-area {
+      width: 100%;
+      min-height: 130px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      background: var(--surface);
+      color: var(--ink);
+      resize: vertical;
+    }
+
+    @media (max-width: 600px) {
+      .timeline li { grid-template-columns: 1fr; gap: 2px; }
+      h1 { font-size: 1.3rem; }
+    }
   </style>
-
-
 </head>
-<body class="bg-[#F4F6F9] text-stone-800 antialiased min-h-screen pb-28">
-
-  <!-- 隱私通行碼鎖定畫面 (未輸入通行碼前隱藏所有行程內容) -->
-  <div id="privacyLockOverlay" class="fixed inset-0 z-[100] bg-[#1E252B]/95 flex items-center justify-center p-6 text-white transition-opacity duration-300">
-    <div id="lockCard" class="w-full max-w-xs bg-[#263138] border border-white/10 rounded-3xl p-6 text-center shadow-2xl space-y-5">
-      <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/25 flex items-center justify-center text-xl mx-auto">
-        🔒
+<body>
+  <header>
+    <div class="container">
+      <div class="badge-row">
+        <span class="badge">2027/04/27（二）– 05/03（一）</span>
+        <span class="badge">兩人自駕・慢活避人潮版</span>
+        <span class="badge">北阿蘇 2 晚 ➔ 南阿蘇 3 晚 ➔ 熊本市區 1 晚</span>
       </div>
-      <div>
-        <div class="text-[10px] tracking-[0.2em] uppercase font-mono text-emerald-300/90">PRIVATE TRAVEL GUIDE</div>
-        <h2 class="text-lg font-bold tracking-tight text-white mt-1">九州慢活自駕手帖</h2>
-        <p class="text-xs text-stone-400 mt-1">請輸入 4 位數同行通行碼以檢視行程</p>
-      </div>
-
-      <!-- 4 個密碼圓點指示器 -->
-      <div class="flex justify-center gap-3 py-1" id="pinDots">
-        <span class="w-3 h-3 rounded-full border border-stone-500 transition-all"></span>
-        <span class="w-3 h-3 rounded-full border border-stone-500 transition-all"></span>
-        <span class="w-3 h-3 rounded-full border border-stone-500 transition-all"></span>
-        <span class="w-3 h-3 rounded-full border border-stone-500 transition-all"></span>
-      </div>
-      <p id="pinErrorMsg" class="text-[11px] text-rose-400 h-4 font-medium"></p>
-
-      <!-- 數字鍵盤 -->
-      <div class="grid grid-cols-3 gap-2.5 text-base font-bold">
-        <button type="button" onclick="pressPin('1')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">1</button>
-        <button type="button" onclick="pressPin('2')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">2</button>
-        <button type="button" onclick="pressPin('3')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">3</button>
-        <button type="button" onclick="pressPin('4')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">4</button>
-        <button type="button" onclick="pressPin('5')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">5</button>
-        <button type="button" onclick="pressPin('6')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">6</button>
-        <button type="button" onclick="pressPin('7')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">7</button>
-        <button type="button" onclick="pressPin('8')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">8</button>
-        <button type="button" onclick="pressPin('9')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">9</button>
-        <button type="button" onclick="clearPin()" class="py-3 rounded-2xl text-xs font-medium text-stone-400 hover:text-white active:scale-95 transition">清除</button>
-        <button type="button" onclick="pressPin('0')" class="py-3 rounded-2xl bg-white/5 hover:bg-white/10 active:scale-95 transition">0</button>
-        <button type="button" onclick="backspacePin()" class="py-3 rounded-2xl text-xs font-medium text-stone-400 hover:text-white active:scale-95 transition">⌫</button>
-      </div>
-    </div>
-  </div>
-
-
-  
-  <!-- 頂部：阿蘇山海自駕景觀舞台 (可見動態 ＋ 暫停按鈕) -->
-  <header id="stageHeader" class="relative overflow-hidden bg-gradient-to-b from-[#1C262B] via-[#25363F] to-[#2D453B] text-white pt-8 pb-5 px-5 rounded-b-[32px] shadow-md">
-    
-    <!-- 頂端文字標題與暫停動畫按鈕 -->
-    <div class="relative z-10 flex items-center justify-between mb-3">
-      <div>
-        <div class="flex items-center space-x-1.5 text-[10px] tracking-widest uppercase font-mono font-semibold text-emerald-300">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 pulse-beacon"></span>
-          <span>KYUSHU ROAD TRIP • 7 DAYS</span>
-        </div>
-        <h1 class="text-xl font-black tracking-tight text-white mt-0.5 flex items-center gap-2">
-          九州自駕慢活手帖 <span class="text-[11px] font-normal px-2 py-0.5 rounded-full bg-white/15 text-stone-200 border border-white/10">7 Days</span>
-        </h1>
-      </div>
-
-      <!-- 右側控制按鈕群：上鎖 ＋ 動態開關 -->
-      <div class="flex items-center gap-1.5">
-        <button onclick="lockGuideNow()" title="重新上鎖" class="bg-white/10 hover:bg-white/20 active:scale-95 text-stone-200 text-[10px] font-medium px-2.5 py-1.5 rounded-full backdrop-blur-md border border-white/15 transition">
-          🔒
-        </button>
-        <button onclick="toggleCarAnimation()" id="animBtn" class="bg-white/15 hover:bg-white/20 active:scale-95 text-stone-200 text-[10px] font-medium px-2.5 py-1.5 rounded-full backdrop-blur-md border border-white/15 transition flex items-center gap-1">
-          <span id="animIcon">⏸</span> <span id="animText">暫停動態</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 阿蘇山景動態插畫：低彩度、慢速視差 -->
-    <div class="kyushu-scene relative w-full h-36 sm:h-40 rounded-2xl overflow-hidden" aria-label="阿蘇山景與自駕車插畫">
-      <div class="scene-sky absolute inset-0"></div>
-      <div class="scene-sun absolute rounded-full"></div>
-      <div class="scene-cloud scene-cloud-a absolute"> </div>
-      <div class="scene-cloud scene-cloud-b absolute"> </div>
-      <svg class="scene-ridge scene-ridge-back absolute inset-x-0 bottom-7 w-full" viewBox="0 0 800 150" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 150V92L55 70 105 82 165 42 225 75 286 22 346 65 410 46 470 78 532 34 594 70 654 52 715 83 800 56V150Z" fill="#8D9A88"/>
-        <path d="M0 150V115L75 95 145 108 215 83 282 105 350 76 422 106 500 83 575 109 650 91 730 108 800 89V150Z" fill="#64796A"/>
-      </svg>
-      <svg class="scene-ridge scene-ridge-front absolute inset-x-0 bottom-5 w-full" viewBox="0 0 800 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 100V62Q70 25 150 56T300 49T455 58T610 42T800 55V100Z" fill="#354F40"/>
-      </svg>
-      <div class="scene-road absolute inset-x-0 bottom-0"></div>
-      <div class="scene-road-edge absolute inset-x-0 bottom-7"></div>
-      <div class="scene-road-dashes absolute bottom-3 inset-x-0"></div>
-      <div class="scene-car absolute" aria-hidden="true">
-        <svg viewBox="0 0 180 82" role="img">
-          <ellipse cx="90" cy="69" rx="67" ry="7" fill="#18221D" opacity=".28"/>
-          <path d="M25 53 34 34Q39 27 53 25L72 11Q78 7 91 8L119 12Q130 15 141 34L155 40Q163 44 163 55L157 62H23L20 58Q20 54 25 53Z" fill="#C9C7B4" stroke="#3B493F" stroke-width="2"/>
-          <path d="M57 28 75 14Q79 12 88 13L112 16Q121 18 130 32Z" fill="#526D70"/>
-          <path d="M52 30H130L137 37H43Z" fill="#789091"/>
-          <path d="M26 48 39 44H147L158 49V57H24Z" fill="#D8D4C4"/>
-          <path d="M25 48 37 45H47V55H24Z" fill="#B45F43"/>
-          <rect x="149" y="45" width="9" height="5" rx="2" fill="#F1D9A3"/>
-          <rect x="72" y="59" width="42" height="3" rx="1.5" fill="#7C8174"/>
-          <circle cx="52" cy="60" r="13" fill="#26302C"/><circle cx="52" cy="60" r="6" fill="#C7C9BE"/><circle cx="52" cy="60" r="2" fill="#59655C"/>
-          <circle cx="137" cy="60" r="13" fill="#26302C"/><circle cx="137" cy="60" r="6" fill="#C7C9BE"/><circle cx="137" cy="60" r="2" fill="#59655C"/>
-        </svg>
-      </div>
-      <div class="scene-caption absolute left-3 top-3">
-        <span>阿蘇・MILK ROAD</span>
-        <span class="scene-caption-sub">A SLOW DRIVE THROUGH THE HIGHLANDS</span>
-      </div>
-      <div class="scene-grain absolute inset-0 pointer-events-none"></div>
-    </div>
-
-    <!-- 底部自駕地點即時動線標語 -->
-    <div class="flex items-center justify-between text-[11px] text-stone-300 mt-2.5 px-1 font-medium">
-      <span class="flex items-center gap-1.5">
-        <span class="text-xs">🚗</span> 機場直奔阿蘇(3晚) ➔ 水鄉日田(2晚) ➔ 熊本市區(1晚)
-      </span>
-      <span class="text-[10px] text-emerald-300/90 font-mono">MILK ROAD • SLOW DRIVE</span>
+      <h1>九州阿蘇・熊本 7天6夜慢活自駕手帳</h1>
+      <p class="subtitle">平日先走北阿蘇草原熱點，黃金週連假躲進南阿蘇山林木屋喝咖啡、逛烘焙坊</p>
     </div>
   </header>
 
+  <main class="container">
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="itinerary">每日動線與住宿</button>
+      <button class="tab-btn" data-tab="spots">咖啡・麵包・食堂清單</button>
+      <button class="tab-btn" data-tab="checklist">行前與黃金週備忘</button>
+    </nav>
 
-  <!-- 主功能橫向滾動 Tab Bar -->
-  <section class="max-w-md mx-auto px-4 -mt-3.5">
-    <div class="bg-white/90 backdrop-blur-md p-1.5 rounded-2xl shadow-sm border border-stone-200/80 flex overflow-x-auto no-scrollbar space-x-1.5 text-xs font-medium">
-      <button onclick="switchMainTab('itinerary')" id="main-tab-itinerary" class="main-tab active-main-tab px-3.5 py-2 rounded-xl text-stone-600 shrink-0 transition flex items-center gap-1.5">
-        <span>🗓️</span> 詳細行程
-      </button>
-      <button onclick="switchMainTab('flight-car')" id="main-tab-flight-car" class="main-tab px-3.5 py-2 rounded-xl text-stone-600 shrink-0 transition flex items-center gap-1.5">
-        <span>✈️</span> 航班租車
-      </button>
-      <button onclick="switchMainTab('hotel')" id="main-tab-hotel" class="main-tab px-3.5 py-2 rounded-xl text-stone-600 shrink-0 transition flex items-center gap-1.5">
-        <span>🏨</span> 行前住宿
-      </button>
-      <button onclick="switchMainTab('food-shop')" id="main-tab-food-shop" class="main-tab px-3.5 py-2 rounded-xl text-stone-600 shrink-0 transition flex items-center gap-1.5">
-        <span>🍽️</span> 美食購物
-      </button>
-      <button onclick="switchMainTab('souvenir')" id="main-tab-souvenir" class="main-tab px-3.5 py-2 rounded-xl text-stone-600 shrink-0 transition flex items-center gap-1.5">
-        <span>🎁</span> 必買伴手禮
-      </button>
-      <button onclick="switchMainTab('goshuin')" id="main-tab-goshuin" class="main-tab px-3.5 py-2 rounded-xl text-stone-600 shrink-0 transition flex items-center gap-1.5">
-        <span>⛩️</span> 御朱印
-      </button>
-      <button onclick="switchMainTab('accounting')" id="main-tab-accounting" class="main-tab px-3.5 py-2 rounded-xl text-stone-600 shrink-0 transition flex items-center gap-1.5">
-        <span>💰</span> 記帳分攤
-      </button>
-      <button onclick="switchMainTab('checklist')" id="main-tab-checklist" class="main-tab px-3.5 py-2 rounded-xl text-stone-600 shrink-0 transition flex items-center gap-1.5">
-        <span>📋</span> 備忘清單
-      </button>
-    </div>
-  </section>
-
-  <!-- 搜尋框區塊 -->
-  <div class="max-w-md mx-auto px-4 mt-3.5">
-    <div class="relative">
-      <input type="text" id="searchInput" oninput="handleSearch()" placeholder="搜尋田樂、咖啡、甜點、居酒屋、跑鞋..." class="w-full bg-white border border-stone-200 text-xs rounded-xl px-4 py-3 pl-10 text-stone-700 placeholder-stone-400 focus:outline-none focus:border-sky-500 shadow-sm transition">
-      <span class="absolute left-3.5 top-3.5 text-stone-400 text-xs"><i class="fa-solid fa-magnifying-glass"></i></span>
-    </div>
-  </div>
-
-  <!-- 主容器 -->
-  <main class="max-w-md mx-auto px-4 mt-3.5 space-y-4">
-
-    <!-- ==================== 1. 詳細行程分頁 (7天6夜 抗塞車不泡湯版) ==================== -->
-    <div id="view-itinerary" class="main-view space-y-3.5">
-      
-      <!-- GPS 目前位置小卡片 -->
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 text-center">
-        <button onclick="getLocation()" class="w-full bg-[#111827] active:scale-[0.98] text-white text-xs font-bold py-2.5 px-4 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
-          <span>📍</span> 使用我的目前位置
-        </button>
-        <p id="geo-status" class="text-[11px] text-stone-400 mt-2 font-medium">尚未取得目前位置</p>
-      </div>
-
-      <!-- 日期自駕公路軌道站點 Tab (D1 ~ D7 橫向不換行排列) -->
-      <div class="bg-white/80 backdrop-blur p-2 rounded-2xl border border-stone-200/80 shadow-sm">
-        <div class="flex items-center justify-between text-[11px] font-semibold text-stone-500 mb-1.5 px-1">
-          <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-600 inline-block"></span>7 日山海大環線路線</span>
-          <span class="text-[10px] text-stone-400">左右滑動或點擊切換</span>
+    <!-- Tab 1: Itinerary -->
+    <section id="itinerary" class="panel active">
+      <div class="summary-grid">
+        <div class="stay-card">
+          <div class="stay-dates">04/27（二）– 04/29（四）｜2 晚（日本平日）</div>
+          <div class="stay-title">北阿蘇（阿蘇市・內牧・宮地周邊）</div>
+          <div class="stay-desc">趁連假前平日把大觀峰、草千里、阿蘇門前町走完；建議選素泊まり商旅或景觀旅宿。</div>
         </div>
-        <div class="grid grid-cols-7 gap-1 text-center text-xs font-bold">
-          <button onclick="switchDay('d1')" id="day-tab-d1" class="day-tab active-day-tab bg-stone-100/80 border border-stone-200/80 text-stone-700 py-2 rounded-xl transition duration-150">
-            <div class="text-[10px] font-mono tracking-tight">Day 1</div>
-            <div class="text-[9px] font-normal opacity-80">南阿蘇</div>
-          </button>
-          <button onclick="switchDay('d2')" id="day-tab-d2" class="day-tab bg-stone-100/80 border border-stone-200/80 text-stone-700 py-2 rounded-xl transition duration-150">
-            <div class="text-[10px] font-mono tracking-tight">Day 2</div>
-            <div class="text-[9px] font-normal opacity-80">高森</div>
-          </button>
-          <button onclick="switchDay('d3')" id="day-tab-d3" class="day-tab bg-stone-100/80 border border-stone-200/80 text-stone-700 py-2 rounded-xl transition duration-150">
-            <div class="text-[10px] font-mono tracking-tight">Day 3</div>
-            <div class="text-[9px] font-normal opacity-80">草原</div>
-          </button>
-          <button onclick="switchDay('d4')" id="day-tab-d4" class="day-tab bg-stone-100/80 border border-stone-200/80 text-stone-700 py-2 rounded-xl transition duration-150">
-            <div class="text-[10px] font-mono tracking-tight">Day 4</div>
-            <div class="text-[9px] font-normal opacity-80">黑川日田</div>
-          </button>
-          <button onclick="switchDay('d5')" id="day-tab-d5" class="day-tab bg-stone-100/80 border border-stone-200/80 text-stone-700 py-2 rounded-xl transition duration-150">
-            <div class="text-[10px] font-mono tracking-tight">Day 5</div>
-            <div class="text-[9px] font-normal opacity-80">豆田町</div>
-          </button>
-          <button onclick="switchDay('d6')" id="day-tab-d6" class="day-tab bg-stone-100/80 border border-stone-200/80 text-stone-700 py-2 rounded-xl transition duration-150">
-            <div class="text-[10px] font-mono tracking-tight">Day 6</div>
-            <div class="text-[9px] font-normal opacity-80">熊本市</div>
-          </button>
-          <button onclick="switchDay('d7')" id="day-tab-d7" class="day-tab bg-stone-100/80 border border-stone-200/80 text-stone-700 py-2 rounded-xl transition duration-150">
-            <div class="text-[10px] font-mono tracking-tight">Day 7</div>
-            <div class="text-[9px] font-normal opacity-80">返台</div>
-          </button>
+        <div class="stay-card peak">
+          <div class="stay-dates">04/29（四）– 05/02（日）｜3 晚（連假高峰）</div>
+          <div class="stay-title">南阿蘇（久木野・河陰・白川水源外圍）</div>
+          <div class="stay-desc">連住山林木屋不換房！避開跨區塞車，白天慢逛獨立咖啡與麵包店，下午回木屋放空。</div>
+        </div>
+        <div class="stay-card">
+          <div class="stay-dates">05/02（日）– 05/03（一）｜1 晚（已訂妥）</div>
+          <div class="stay-title">熊本市區（子飼商店街附近）</div>
+          <div class="stay-desc">下山約 50 分鐘進城，停好車切換步行／路面電車模式收尾採買。</div>
         </div>
       </div>
 
-      <!-- ==================== DAY 1 (平日) ==================== -->
-      <div id="day-content-d1" class="day-section space-y-3">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-          <div class="flex items-center justify-between mb-1">
-            <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 1 ｜ 平日出發・阿蘇線</span>
-            <span class="text-[10px] text-stone-400 font-medium">宿：阿蘇（第 1 晚）</span>
-          </div>
-          <h3 class="text-sm font-bold text-stone-900 leading-snug">上午抵達熊本機場 ➔ 取車直奔南阿蘇 ➔ 白川水源 ➔ 南阿蘇午茶</h3>
-          <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">不進市區繞路，趁平日直接向東進南阿蘇。刻意把上色見神社留到隔天早晨，預留充足通關取車緩衝。</p>
+      <article class="day-card">
+        <div class="day-header">
+          <div class="day-title">Day 1｜04/27（二）抵達熊本 ➔ 北阿蘇入住</div>
+          <span class="day-tag">日本平日・車程約 55 分</span>
         </div>
+        <ul class="timeline">
+          <li><span class="time-slot">午後</span><span>熊本機場／市區取車，順路在超市或道之驛補給飲用水、水果與零食。</span></li>
+          <li><span class="time-slot">傍晚</span><span>抵達北阿蘇（阿蘇市／內牧周邊）辦理入住，確認免費車位。</span></li>
+          <li><span class="time-slot">晚餐</span><span>阿蘇市區在地食堂（如 <strong>Nakata</strong> 家庭料理／炸豬排）輕鬆用餐，早點休息調時差。</span></li>
+        </ul>
+      </article>
 
-        <!-- 當日自駕路線地圖概覽 -->
-        <div class="concrete-card rounded-2xl p-3.5 shadow-sm space-y-2.5 bg-[#FAF9F5] border border-stone-200/90">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#2A4436] flex items-center gap-1.5"><span>🗺️</span> 今日自駕路線概覽</span>
-            <span class="text-[10px] text-stone-500 font-medium">約 35 km ｜ 俵山隧道平緩山路</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700 flex-wrap">
-            <span class="bg-emerald-100/80 text-emerald-900 px-2 py-0.5 rounded-md">上午抵達熊本機場</span>
-            <span class="text-stone-400 text-[10px]">➔ 俵山隧道 ➔</span>
-            <span class="bg-sky-100/80 text-sky-900 px-2 py-0.5 rounded-md">白川水源</span>
-            <span class="text-stone-400 text-[10px]">➔ 15分 ➔</span>
-            <span class="bg-amber-100/80 text-amber-900 px-2 py-0.5 rounded-md">南阿蘇咖啡甜點 ➔ 阿蘇住宿</span>
-          </div>
-          <div class="pt-1">
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Aso+Kumamoto+Airport&destination=Aso+Station+Kumamoto&waypoints=Shirakawa+Spring+Kumamoto&travelmode=driving" target="_blank" class="w-full bg-[#354F40] active:scale-[0.98] text-white text-[11px] font-bold py-2 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
-              <span>📍</span> 開啟 Day 1 Google Maps 完整自駕路線
-            </a>
-          </div>
+      <article class="day-card">
+        <div class="day-header">
+          <div class="day-title">Day 2｜04/28（三）北阿蘇破火山口草原與門前町散步</div>
+          <span class="day-tag">日本平日・黃金週前最佳看景日</span>
         </div>
+        <ul class="timeline">
+          <li><span class="time-slot">上午</span><span>趁平日人少上 <strong>大觀峰</strong> 看 360 度破火山口視野，順走ミルクロード草原公路。</span></li>
+          <li><span class="time-slot">中午</span><span>前往 <strong>草千里（草千里之濱）</strong> 散步看火山口湖與草原，可順道在 <strong>Kusasenri Coffee Roastery</strong> 喝杯咖啡。</span></li>
+          <li><span class="time-slot">下午</span><span>下山逛 <strong>阿蘇門前町商店街</strong>，去 <strong>komeko</strong> 買點心或 <strong>aso coffee shop</strong> 歇腳；麵包控可順繞內牧 <strong>Bakery Genki</strong>。</span></li>
+          <li><span class="time-slot">晚餐</span><span>阿蘇市區居酒屋或超市採買回住處輕鬆吃。</span></li>
+        </ul>
+        <div class="day-note">💡 避人潮重點：大觀峰與草千里在 04/30 後會非常塞，排在週三平日體感最舒服。</div>
+      </article>
 
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">上午時段</span>
-            <span class="bg-stone-100 text-stone-700 text-[10px] font-bold px-2 py-0.5 rounded-md">入境抵達</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">抵達阿蘇熊本機場 KMJ ➔ 前往租車營業所</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">上午班機飛抵熊本全新木造航廈，完成入境與領取行李後，搭乘接駁車前往機場租車門市。</p>
-          <div class="flex gap-2">
-            <a href="https://maps.google.com/?q=Aso+Kumamoto+Airport" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition flex items-center gap-1">📍 熊本機場地標</a>
-          </div>
+      <article class="day-card">
+        <div class="day-header">
+          <div class="day-title">Day 3｜04/29（四・昭和之日）北阿蘇 ➔ 南阿蘇山林木屋</div>
+          <span class="day-tag gw">國定假日・車程約 30 分</span>
         </div>
+        <ul class="timeline">
+          <li><span class="time-slot">上午</span><span>北阿蘇悠閒退房，可先去 <strong>Richmonde</strong>（07:00 開門）或 <strong>AIÜEO</strong> 買剛出爐麵包與咖啡。</span></li>
+          <li><span class="time-slot">中午</span><span>往南阿蘇移動（約 30 分鐘），午餐可選 <strong>minaaso MARUDEN</strong> 或南阿蘇在地食堂。</span></li>
+          <li><span class="time-slot">下午</span><span><strong>關鍵補給</strong>：進木屋前先去南阿蘇超市買好未來兩晚的早餐食材、咖啡豆、水果與點心，隨後入住南阿蘇木屋。</span></li>
+        </ul>
+      </article>
 
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">11:30 - 13:15</span>
-            <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-md">取車 ＆ 沿途午餐</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">機場門市取車（一車到底）➔ 機場／益城町午餐</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">確認車況外觀、加租 ETC 卡片與 NOC 全險，行李上車後在航廈美食街或往南阿蘇沿途輕鬆吃午餐，13:15 出發進山。</p>
-          <button onclick="toggleDetails('d1-car-tip')" class="bg-stone-100 active:scale-95 text-stone-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">取車檢查重點 ⌵</button>
-          <div id="d1-car-tip" class="hidden mt-3 pt-2.5 border-t border-stone-100 text-xs text-stone-600 space-y-1">
-            <p>• 錄影環繞車身一圈留存外觀紀錄。</p>
-            <p>• 確認油種標籤（一般 Compact 汽油車皆加 Regular 紅色油槍）。</p>
-            <p>• 導航設定「白川水源」，走縣道 28 號經俵山隧道進南阿蘇約 40 分鐘。</p>
-          </div>
+      <article class="day-card">
+        <div class="day-header">
+          <div class="day-title">Day 4｜04/30（五）南阿蘇烘焙坊與湧水散步</div>
+          <span class="day-tag gw">連假前夕・連住不換房</span>
         </div>
+        <ul class="timeline">
+          <li><span class="time-slot">上午</span><span>睡到自然醒，在木屋手沖咖啡吃早餐；出發去 <strong>白川水源</strong> 或更清幽的 <strong>湧澤津水源</strong> 散步取水。</span></li>
+          <li><span class="time-slot">中午</span><span>逛 <strong>道の駅 あそ望の郷くぎの</strong> 看南阿蘇五岳視野、買在地農產。</span></li>
+          <li><span class="time-slot">下午</span><span>巡禮週五有開的特色店：<strong>DACCO bread+cafe</strong>（僅週二～五營業！）、<strong>MERUKORO PAN-KOUBOU</strong> 或 <strong>天然酵母パンの店ラヴィ</strong>，傍晚回木屋放空。</span></li>
+        </ul>
+        <div class="day-note">💡 營業日提醒：DACCO bread+cafe 週六日公休，務必排在週五（04/30）去。</div>
+      </article>
 
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">14:15 - 15:15</span>
-            <span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-md">名水百選 ｜ 生飲</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">白川水源（南阿蘇名水散策）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">每分鐘 60 噸甘冽清泉湧出，自備水瓶直接盛裝生飲；在湧水茶屋品嚐現做湧水生豆腐與名水咖啡。</p>
-          <a href="https://maps.google.com/?q=Shirakawa+Spring+Kumamoto" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 精準 Google 地標</a>
+      <article class="day-card">
+        <div class="day-header">
+          <div class="day-title">Day 5｜05/01（六）南阿蘇純慢活留白日</div>
+          <span class="day-tag gw">黃金週高峰・零趕路策略</span>
         </div>
+        <ul class="timeline">
+          <li><span class="time-slot">上午</span><span>避開幹道車潮，10:00 開門時段去 <strong>Bagel · One</strong> 買貝果、<strong>Chamitsulle BAKES&amp;HERBS</strong> 或 <strong>ai cafe</strong>（僅週末營業）。</span></li>
+          <li><span class="time-slot">中午</span><span>南阿蘇周邊簡單午餐（如 <strong>高原の華</strong> 或 <strong>OFUKURO-TEI</strong>），不進排隊名店。</span></li>
+          <li><span class="time-slot">下午</span><span>回山林木屋看書、喝咖啡、休息；若想兜風可往人少的山都町／美里町方向看梯田。</span></li>
+        </ul>
+      </article>
 
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">15:30 - 17:00</span>
-            <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">慢活午茶 ｜ 入住阿蘇</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">南阿蘇咖啡甜點 ➔ 17:00 阿蘇住宿 Check-in</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">在南阿蘇田園咖啡館喝杯手沖配手工甜點，17:00 前進阿蘇飯店辦理入住（連住 3 晚免搬行李），晚餐品嚐阿蘇在地赤牛燒肉（如 よかよか亭）。</p>
-          <div class="flex gap-2 flex-wrap">
-            <a href="https://maps.google.com/?q=Minamiaso+Cafe" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition">📍 南阿蘇咖啡搜尋</a>
-            <a href="https://maps.google.com/?q=Yokayokatei+Aso" target="_blank" class="bg-amber-50 active:scale-95 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-xl transition">🥩 よかよか亭赤牛</a>
-          </div>
+      <article class="day-card">
+        <div class="day-header">
+          <div class="day-title">Day 6｜05/02（日）南阿蘇 ➔ 熊本市區（子飼商店街附近）</div>
+          <span class="day-tag gw">黃金週週末・車程約 50 分</span>
         </div>
+        <ul class="timeline">
+          <li><span class="time-slot">上午</span><span>南阿蘇退房，可在 <strong>丸太珈琲 MARUTA COFFEE 南阿蘇店</strong> 喝杯出發咖啡再下山。</span></li>
+          <li><span class="time-slot">中午</span><span>走新阿蘇大橋路線下山回熊本市區（約 50 分鐘），午餐可在市區找定食或拉麵。</span></li>
+          <li><span class="time-slot">下午</span><span>抵達子飼商店街附近住宿停好車，切換步行／路面電車模式逛 <strong>子飼商店街</strong>、上下通或採買藥妝雜貨。</span></li>
+        </ul>
+      </article>
+
+      <article class="day-card">
+        <div class="day-header">
+          <div class="day-title">Day 7｜05/03（一・憲法紀念日）熊本市區收尾 ➔ 返程</div>
+          <span class="day-tag">預留還車與連假車流緩衝</span>
+        </div>
+        <ul class="timeline">
+          <li><span class="time-slot">上午</span><span>從容退房，依航班時間預留加滿油（Regular）與機場還車手續時間，搭機返台。</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Tab 2: Spots -->
+    <section id="spots" class="panel">
+      <div class="filter-bar">
+        <button class="filter-chip active" data-filter="all">全部推薦 (20)</button>
+        <button class="filter-chip" data-filter="north">北阿蘇（04/27–29）</button>
+        <button class="filter-chip" data-filter="south">南阿蘇（04/29–05/02）</button>
+        <button class="filter-chip" data-filter="cafe">手沖咖啡</button>
+        <button class="filter-chip" data-filter="bakery">麵包烘焙</button>
+        <button class="filter-chip" data-filter="food">在地食堂</button>
       </div>
 
-      <!-- ==================== DAY 2 (平日) ==================== -->
-      <div id="day-content-d2" class="day-section space-y-3 hidden">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-          <div class="flex items-center justify-between mb-1">
-            <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 2 ｜ 平日・南阿蘇高森線</span>
-            <span class="text-[10px] text-stone-400 font-medium">宿：阿蘇（第 2 晚）</span>
-          </div>
-          <h3 class="text-sm font-bold text-stone-900 leading-snug">上色見熊野座神社 ➔ 高森田樂保存會 ➔ 南阿蘇牧場甜點慢活</h3>
-          <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">把握黃金週連假前最後一個平日，早起走訪靈氣十足的苔蘚石燈籠神社，並免排隊享用炭火味噌田樂。</p>
-        </div>
-
-        <!-- 當日自駕路線地圖概覽 -->
-        <div class="concrete-card rounded-2xl p-3.5 shadow-sm space-y-2.5 bg-[#FAF9F5] border border-stone-200/90">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#2A4436] flex items-center gap-1.5"><span>🗺️</span> 今日自駕路線概覽</span>
-            <span class="text-[10px] text-stone-500 font-medium">約 45 km ｜ 南阿蘇高森輕鬆環線</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700 flex-wrap">
-            <span class="bg-emerald-100/80 text-emerald-900 px-2 py-0.5 rounded-md">阿蘇飯店出發</span>
-            <span class="text-stone-400 text-[10px]">➔ 35分 ➔</span>
-            <span class="bg-sky-100/80 text-sky-900 px-2 py-0.5 rounded-md">上色見熊野座神社</span>
-            <span class="text-stone-400 text-[10px]">➔ 8分 ➔</span>
-            <span class="bg-rose-100/80 text-rose-900 px-2 py-0.5 rounded-md">高森田樂保存會</span>
-            <span class="text-stone-400 text-[10px]">➔ 牧場甜點 ➔ 阿蘇</span>
-          </div>
-          <div class="pt-1">
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Aso+Station+Kumamoto&destination=Aso+Station+Kumamoto&waypoints=Kamishikimi+Kumanoimasu+Shrine%7CTakamori+Dengaku+Hozonkai%7CMichinoeki+Aso&travelmode=driving" target="_blank" class="w-full bg-[#354F40] active:scale-[0.98] text-white text-[11px] font-bold py-2 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
-              <span>📍</span> 開啟 Day 2 Google Maps 完整自駕路線
-            </a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">09:00 - 10:30</span>
-            <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">苔蘚秘境 ｜ 御朱印</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">上色見熊野座神社（穿戶岩）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">清晨人少清幽，漫步百座青苔石燈籠與參天古杉林，陽光穿透林間神聖感十足；登頂穿戶岩祈福後於入口社務所入手和紙御朱印。</p>
-          <a href="https://maps.google.com/?q=Kamishikimi+Kumanoimasu+Shrine" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 精準 Google 地標</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">11:15 - 12:45</span>
-            <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">鄉土料理 ｜ 炭火地爐</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">高森田樂保存會（高森田楽保存会）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">距離神社車程僅約 8 分鐘！在百年古民家圍坐傳統炭火地爐，慢烤抹上特製山椒味噌的鶴之子芋頭、豆腐與山溪香魚。</p>
-          <a href="https://maps.google.com/?q=Takamori+Dengaku+Hozonkai" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 精準 Google 地標</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">13:30 - 16:30</span>
-            <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">南阿蘇牧場 ｜ 甜點巡禮</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">南阿蘇甜點牧場散策 ➔ 道の駅 阿蘇</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">午後在南阿蘇山腳享受澤西鮮乳霜淇淋、手工布丁與烘焙點心；回程順路逛「道の駅 阿蘇」採買阿部牧場 ASO MILK 鮮奶與點心。</p>
-          <a href="https://maps.google.com/?q=Michinoeki+Aso" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 道之驛 阿蘇地標</a>
-        </div>
-      </div>
-
-      <!-- ==================== DAY 3 (連假首日) ==================== -->
-      <div id="day-content-d3" class="day-section space-y-3 hidden">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-          <div class="flex items-center justify-between mb-1">
-            <span class="bg-amber-50 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 3 ｜ 連假首日・阿蘇草原線</span>
-            <span class="text-[10px] text-stone-400 font-medium">宿：阿蘇（第 3 晚）</span>
-          </div>
-          <h3 class="text-sm font-bold text-stone-900 leading-snug">晨光大觀峰 ➔ 牛奶之路 Milk Road ➔ 草千里濱 ➔ いまきん食堂赤牛丼</h3>
-          <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">連假第一天車潮出現，但因連住阿蘇無須長途搬遷，08:30 早起先上大觀峰與草千里即可完美避開 10 點後的車陣。</p>
-        </div>
-
-        <!-- 當日自駕路線地圖概覽 -->
-        <div class="concrete-card rounded-2xl p-3.5 shadow-sm space-y-2.5 bg-[#FAF9F5] border border-stone-200/90">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#2A4436] flex items-center gap-1.5"><span>🗺️</span> 今日自駕路線概覽</span>
-            <span class="text-[10px] text-stone-500 font-medium">約 55 km ｜ 阿蘇五岳絕景公路圈</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700 flex-wrap">
-            <span class="bg-emerald-100/80 text-emerald-900 px-2 py-0.5 rounded-md">阿蘇飯店</span>
-            <span class="text-stone-400 text-[10px]">➔ 牛奶之路 ➔</span>
-            <span class="bg-sky-100/80 text-sky-900 px-2 py-0.5 rounded-md">大觀峰展望台</span>
-            <span class="text-stone-400 text-[10px]">➔ 爬升 ➔</span>
-            <span class="bg-amber-100/80 text-amber-900 px-2 py-0.5 rounded-md">草千里濱</span>
-            <span class="text-stone-400 text-[10px]">➔ 內牧 ➔</span>
-            <span class="bg-rose-100/80 text-rose-900 px-2 py-0.5 rounded-md">いまきん食堂赤牛丼</span>
-          </div>
-          <div class="pt-1">
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Aso+Station+Kumamoto&destination=Aso+Station+Kumamoto&waypoints=Daikanbo+Viewpoint%7CKusasenri+Rest+House%7CImakin+Shokudo+Aso&travelmode=driving" target="_blank" class="w-full bg-[#354F40] active:scale-[0.98] text-white text-[11px] font-bold py-2 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
-              <span>📍</span> 開啟 Day 3 Google Maps 完整自駕路線
-            </a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">08:30 - 10:00</span>
-            <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">360° 順光絕景 ｜ 牛奶之路</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">牛奶之路（Milk Road）➔ 大觀峰展望台</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">馳騁外輪山稜線景觀公路，清晨順光 360° 俯瞰阿蘇五岳「釋迦涅槃佛」壯麗山稜線與巨大破火山口盆地。</p>
-          <a href="https://maps.google.com/?q=Daikanbo+Viewpoint" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 精準 Google 地標</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">10:30 - 12:15</span>
-            <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">火山草原 ｜ 木棧道</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">草千里濱 ＆ 高原木棧道（遠眺中岳白煙）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">沿阿蘇全景公路上山，漫步無邊草原雙水池木棧道，在草千里咖啡焙煎所喝杯手沖欣賞火山地景。</p>
-          <a href="https://maps.google.com/?q=Kusasenri+Rest+House" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 草千里展望地標</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">12:45 - 14:30</span>
-            <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">創業百年 ｜ 阿蘇赤牛傳奇</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">いまきん食堂（Imakin 食堂 阿蘇赤牛丼）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">下山前往內牧品嚐全阿蘇最知名的百年赤牛丼！五分熟粉嫩赤牛肉片鋪滿整碗，中央打上溫泉蛋與特製味噌醬（連假首日建議先抽號碼牌並在周邊老街散步等候）。</p>
-          <a href="https://maps.google.com/?q=Imakin+Shokudo+Aso" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 精準 Google 地標</a>
-        </div>
-      </div>
-
-      <!-- ==================== DAY 4 (平日夾心) ==================== -->
-      <div id="day-content-d4" class="day-section space-y-3 hidden">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-          <div class="flex items-center justify-between mb-1">
-            <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 4 ｜ 平日夾心・山波公路與黑川日田</span>
-            <span class="text-[10px] text-stone-400 font-medium">宿：日田（第 1 晚）</span>
-          </div>
-          <h3 class="text-sm font-bold text-stone-900 leading-snug">長者原濕原 ➔ 山波公路 ➔ 南小國蕎麥 ➔ 黑川老街甜點 ➔ 入住日田</h3>
-          <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">不泡湯省去溫泉旅館限制，下午逛完黑川溪谷老街吃完泡芙後直接北上進日田連住 2 晚，動線順暢不折返。</p>
-        </div>
-
-        <!-- 當日自駕路線地圖概覽 -->
-        <div class="concrete-card rounded-2xl p-3.5 shadow-sm space-y-2.5 bg-[#FAF9F5] border border-stone-200/90">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#2A4436] flex items-center gap-1.5"><span>🗺️</span> 今日自駕路線概覽</span>
-            <span class="text-[10px] text-stone-500 font-medium">約 85 km ｜ 山波公路 ➔ 小國町 ➔ 日田</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700 flex-wrap">
-            <span class="bg-emerald-100/80 text-emerald-900 px-2 py-0.5 rounded-md">阿蘇退房</span>
-            <span class="text-stone-400 text-[10px]">➔ 山波公路 ➔</span>
-            <span class="bg-sky-100/80 text-sky-900 px-2 py-0.5 rounded-md">長者原濕原</span>
-            <span class="text-stone-400 text-[10px]">➔ 午餐 ➔</span>
-            <span class="bg-stone-200/80 text-stone-800 px-2 py-0.5 rounded-md">戶無蕎麥</span>
-            <span class="text-stone-400 text-[10px]">➔ 甜點 ➔</span>
-            <span class="bg-amber-100/80 text-amber-900 px-2 py-0.5 rounded-md">黑川老街 ➔ 日田飯店</span>
-          </div>
-          <div class="pt-1">
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Aso+Station+Kumamoto&destination=Hita+Station&waypoints=Chojabaru+Visitor+Center%7CTonashinosobaya+Minamioguni%7CKurokawa+Onsen&travelmode=driving" target="_blank" class="w-full bg-[#354F40] active:scale-[0.98] text-white text-[11px] font-bold py-2 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
-              <span>📍</span> 開啟 Day 4 Google Maps 完整自駕路線
-            </a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">09:30 - 11:30</span>
-            <span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-md">日本百選公路 ｜ 高山濕原</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">山波公路（山なみハイウェイ）➔ 長者原蓼原濕原</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">退房北上馳騁日本最美山波公路，翻越海拔 1,330m 牧之戶峠，漫步長者原蓼原濕原木棧道呼吸初綠高山空氣。</p>
-          <a href="https://maps.google.com/?q=Chojabaru+Visitor+Center" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 長者原遊客中心</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">12:00 - 13:15</span>
-            <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">南小國名物 ｜ 手打十割</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">戶無蕎麥處（戶無のそば屋 本店）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">隱身森林山泉旁的蕎麥名店，堅持 100% 純蕎麥粉無小麥添加，搭配現炸山菜天婦羅與冰涼山泉沾醬。</p>
-          <a href="https://maps.google.com/?q=Tonashinosobaya+Minamioguni" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 精準 Google 地標</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">13:45 - 15:30</span>
-            <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">溪谷老街純散步 ｜ 現烤泡芙</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">黑川老街甜點巡禮（Patisserie Roku ＆ どらどら）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">不泡溫泉純享受溪谷老街氛圍！必買 <strong>Patisserie Roku</strong> 現烤爆漿脆皮波蘿泡芙、<strong>どらどら</strong> 麻糬大福銅鑼燒與金黃蓋山吹色牛乳。</p>
-          <div class="flex gap-2 flex-wrap">
-            <a href="https://maps.google.com/?q=Patisserie+Roku+Kurokawa" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition">📍 Roku 泡芙</a>
-            <a href="https://maps.google.com/?q=DoraDora+Kurokawa" target="_blank" class="bg-stone-100 active:scale-95 text-stone-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">📍 どらどら</a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">15:30 - 18:30</span>
-            <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">北上進日田 ｜ 想夫戀炒麵</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">自駕前往水鄉日田（約 1 小時）➔ 日田住宿 Check-in</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">16:30 抵達日田入住（連住 2 晚），晚餐推薦品嚐發源於日田、麵條煎至微焦香脆的靈魂美食「想夫戀 日田炒麵」或在地居酒屋。</p>
-          <a href="https://maps.google.com/?q=Sofuren+Hita+Honten" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 想夫戀總本店</a>
-        </div>
-      </div>
-
-      <!-- ==================== DAY 5 (連假高峰) ==================== -->
-      <div id="day-content-d5" class="day-section space-y-3 hidden">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-          <div class="flex items-center justify-between mb-1">
-            <span class="bg-amber-50 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 5 ｜ 連假高峰・水鄉日田慢活</span>
-            <span class="text-[10px] text-stone-400 font-medium">宿：日田（第 2 晚）</span>
-          </div>
-          <h3 class="text-sm font-bold text-stone-900 leading-snug">日田豆田町白壁老街慢活 ➔ 薰長酒造 ➔ 戶山鰻魚飯 ➔ 進擊的巨人聖地</h3>
-          <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">黃金週週六直接留在水鄉日田，不開長途車上高速公路，悠閒步行逛江戶天領古街、百年酒藏與品嚐脆皮蒲燒鰻。</p>
-        </div>
-
-        <!-- 當日自駕路線地圖概覽 -->
-        <div class="concrete-card rounded-2xl p-3.5 shadow-sm space-y-2.5 bg-[#FAF9F5] border border-stone-200/90">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#2A4436] flex items-center gap-1.5"><span>🗺️</span> 今日小鎮散策路線概覽</span>
-            <span class="text-[10px] text-stone-500 font-medium">免開長途車 ｜ 豆田町步行 ＆ 短程移動</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700 flex-wrap">
-            <span class="bg-emerald-100/80 text-emerald-900 px-2 py-0.5 rounded-md">日田豆田町老街</span>
-            <span class="text-stone-400 text-[10px]">➔ 步行 ➔</span>
-            <span class="bg-sky-100/80 text-sky-900 px-2 py-0.5 rounded-md">原次郎左衛門・赤司羊羹</span>
-            <span class="text-stone-400 text-[10px]">➔ 步行 ➔</span>
-            <span class="bg-amber-100/80 text-amber-900 px-2 py-0.5 rounded-md">薰長酒造</span>
-            <span class="text-stone-400 text-[10px]">➔ 短程車程 ➔</span>
-            <span class="bg-rose-100/80 text-rose-900 px-2 py-0.5 rounded-md">戶山鰻魚飯</span>
-          </div>
-          <div class="pt-1">
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Mameda-machi+Hita&destination=Toyama+Unagi+Hita&waypoints=Hara+Jirozaemon+Hita%7CAkashi+Hita+Yokan+Honpo%7CKuncho+Sake+Brewery+Hita&travelmode=driving" target="_blank" class="w-full bg-[#354F40] active:scale-[0.98] text-white text-[11px] font-bold py-2 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
-              <span>📍</span> 開啟 Day 5 日田景點串聯地圖
-            </a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">09:30 - 11:30</span>
-            <span class="bg-stone-100 text-stone-700 text-[10px] font-bold px-2 py-0.5 rounded-md">江戶天領古街 ｜ 伴手禮探訪</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">日田豆田町白壁老街（原次郎左衛門 ＆ 赤司羊羹）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">趁早漫步江戶幕府直轄白壁建築群與日田杉木工藝店。順訪百年釀造老舖 <strong>原次郎左衛門</strong>（買鮎魚露與彩虹彈珠汽水）及 <strong>赤司日田羊羹本舖</strong>（國賓御用薄脆糖霜栗羊羹）。</p>
-          <div class="flex gap-2 flex-wrap">
-            <a href="https://maps.google.com/?q=Mameda-machi+Hita" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition">📍 豆田町停車場</a>
-            <a href="https://maps.google.com/?q=Hara+Jirozaemon+Hita" target="_blank" class="bg-stone-100 active:scale-95 text-stone-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">醬油老舖</a>
-            <a href="https://maps.google.com/?q=Akashi+Hita+Yokan+Honpo" target="_blank" class="bg-stone-100 active:scale-95 text-stone-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">赤司羊羹</a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">11:30 - 12:30</span>
-            <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">江戶百年酒藏 ｜ 酒粕冰淇淋</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">薰長酒造（クンチョウ酒造 百年酒藏見學）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">保存江戶至大正時期的古老木造造酒廠房，非駕駛可付費試飲生原酒；駕駛必吃無酒精的 <strong>大吟釀酒粕義式冰淇淋</strong>！</p>
-          <a href="https://maps.google.com/?q=Kuncho+Sake+Brewery+Hita" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 薰長酒造地標</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">13:00 - 14:30</span>
-            <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">日田必吃名物 ｜ 炭火現烤脆皮</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">戶山鰻魚飯（戶山うなぎ 三芳本店）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">以日田純冽伏流水蓄養去土味，職人於炭火上反覆翻烤，外皮微焦酥脆、魚肉細緻脂香四溢，搭配秘傳蒲燒醬汁。</p>
-          <a href="https://maps.google.com/?q=Toyama+Unagi+Hita" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 戶山鰻魚飯</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">15:00 - 17:30</span>
-            <span class="bg-purple-50 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded-md">深度慢活 ｜ 諫山創故鄉</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">日田水岸咖啡 ＆ 進擊的巨人博物館（道の駅 水辺の郷おおやま）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">午後自由選擇在三隈川水岸咖啡廳發呆，或開車 15 分前往諫山創故鄉大山町參觀「進擊的巨人 in HITA 博物館」與大山壩巨型銅像。</p>
-          <a href="https://maps.google.com/?q=Attack+on+Titan+in+HITA+Museum" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 進擊的巨人博物館</a>
-        </div>
-      </div>
-
-      <!-- ==================== DAY 6 (連假高峰) ==================== -->
-      <div id="day-content-d6" class="day-section space-y-3 hidden">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-          <div class="flex items-center justify-between mb-1">
-            <span class="bg-amber-50 text-amber-900 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6 ｜ 連假高峰・熊本市區散策採買</span>
-            <span class="text-[10px] text-stone-400 font-medium">宿：熊本市區（僅住 1 晚）</span>
-          </div>
-          <h3 class="text-sm font-bold text-stone-900 leading-snug">日田高速返熊本 ➔ 加藤神社 ➔ 勝烈亭 ➔ 精品咖啡 ➔ AMU／下通採買</h3>
-          <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">早上 9 點走高速南下返熊本屬逆向車流較順暢；進飯店停妥車後全天改搭路面電車與步行，將市區口袋名單一次收齊。</p>
-        </div>
-
-        <!-- 當日自駕路線地圖概覽 -->
-        <div class="concrete-card rounded-2xl p-3.5 shadow-sm space-y-2.5 bg-[#FAF9F5] border border-stone-200/90">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#2A4436] flex items-center gap-1.5"><span>🗺️</span> 今日返市區與散策路線</span>
-            <span class="text-[10px] text-stone-500 font-medium">高速約 85 分 ➔ 市區電車步行</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700 flex-wrap">
-            <span class="bg-emerald-100/80 text-emerald-900 px-2 py-0.5 rounded-md">09:00 日田 IC 上高速</span>
-            <span class="text-stone-400 text-[10px]">➔ 85分 ➔</span>
-            <span class="bg-stone-200/80 text-stone-800 px-2 py-0.5 rounded-md">熊本飯店停車</span>
-            <span class="text-stone-400 text-[10px]">➔ 電車 ➔</span>
-            <span class="bg-amber-100/80 text-amber-900 px-2 py-0.5 rounded-md">加藤神社・勝烈亭</span>
-            <span class="text-stone-400 text-[10px]">➔ 步行 ➔</span>
-            <span class="bg-rose-100/80 text-rose-900 px-2 py-0.5 rounded-md">手沖咖啡・下通採買</span>
-          </div>
-          <div class="pt-1">
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Hita+Station&destination=Kumamoto+Station&waypoints=Kato+Shrine+Kumamoto%7CKatsuretsutei+Shinshigai+Kumamoto%7CGluck+Coffee+Spot+Kumamoto%7CShimotori+Shopping+Arcade+Kumamoto&travelmode=driving" target="_blank" class="w-full bg-[#354F40] active:scale-[0.98] text-white text-[11px] font-bold py-2 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
-              <span>📍</span> 開啟 Day 6 Google Maps 完整路線
-            </a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">09:00 - 10:45</span>
-            <span class="bg-emerald-50 text-emerald-700 text-[10px] font-bold px-2 py-0.5 rounded-md">高速南下 ｜ 飯店寄放行李</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">日田 IC 上大分道／九州道 ➔ 熊本市區飯店停車</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">走 ETC 專用道返回熊本市區，把車停進飯店停車場並寄放行李後，全天改搭路面電車（180 円）與步行移動，完全不受連假市區車潮影響。</p>
-          <a href="https://maps.google.com/?q=Kumamoto+Station" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 熊本站地標</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">11:00 - 12:15</span>
-            <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">文化散策 ｜ 御朱印</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">加藤神社（遠眺熊本城天守閣）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">近距離仰望熊本城天守閣雄姿，於社務所題寫手寫御朱印。</p>
-          <a href="https://maps.google.com/?q=Kato+Shrine+Kumamoto" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 精準 Google 地標</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">12:30 - 14:00</span>
-            <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">米其林推薦 ｜ 六白黑豚</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">勝烈亭 新市街本店（鹿兒島六白黑豚炸豬排）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">先抽號碼牌候位，品嚐厚切多汁的六白黑豚里肌與菲力豬排、現磨白芝麻特調醬汁，高麗菜絲與白飯無限續加。</p>
-          <a href="https://maps.google.com/?q=Katsuretsutei+Shinshigai+Kumamoto" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 勝烈亭新市街</a>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">14:30 - 16:30</span>
-            <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">手沖名店 ｜ 紅豆吐司 ＆ 水果派</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">Gluck Coffee Spot ➔ Coffeedot / Princess Tart</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">走訪城下町古民家 <strong>Gluck Coffee Spot</strong>（淺焙手沖＋現烤紅豆奶油吐司），接著依胃口續攤極簡自烘名店 <strong>Coffeedot</strong> 或外帶 <strong>Princess Tart</strong> 千層水果塔（若想吃 <strong>flour+water</strong> 舒芙蕾也可順路排入）。</p>
-          <div class="flex gap-2 flex-wrap">
-            <a href="https://maps.google.com/?q=Gluck+Coffee+Spot+Kumamoto" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition">📍 Gluck</a>
-            <a href="https://maps.google.com/?q=Coffeedot+Kumamoto" target="_blank" class="bg-stone-100 active:scale-95 text-stone-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">📍 Coffeedot</a>
-            <a href="https://maps.google.com/?q=Princess+Tart+Kumamoto" target="_blank" class="bg-amber-50 active:scale-95 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-xl transition">🥧 Princess Tart</a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">17:00 - 21:00</span>
-            <span class="bg-purple-50 text-purple-700 text-[10px] font-bold px-2 py-0.5 rounded-md">跑鞋動漫採買 ｜ 藥妝伴手禮封箱</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">AMU PLAZA 熊本 ＆ 下通拱廊街（晚餐：福雞串燒）</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">逛 AMU PLAZA 試穿 Mizuno 跑鞋、BEAMS，下通商圈補齊大國／松本清免稅藥妝、Animate 與香梅陣太鼓／栗千里伴手禮；晚餐可吃 <strong>福雞</strong> 炭火串燒，21:00 前回飯店完成行李封箱（保留隔早充足休息）。</p>
-          <div class="flex gap-2 flex-wrap">
-            <a href="https://maps.google.com/?q=AMU+PLAZA+KUMAMOTO" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition">📍 AMU PLAZA</a>
-            <a href="https://maps.google.com/?q=Shimotori+Shopping+Arcade+Kumamoto" target="_blank" class="bg-stone-100 active:scale-95 text-stone-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">📍 下通商圈</a>
-            <a href="https://maps.google.com/?q=Yakitori+Fukudori+Kumamoto" target="_blank" class="bg-amber-50 active:scale-95 text-amber-900 text-xs font-bold px-3 py-1.5 rounded-xl transition">🍢 福雞居酒屋</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- ==================== DAY 7 (返程日) ==================== -->
-      <div id="day-content-d7" class="day-section space-y-3 hidden">
-        <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-          <div class="flex items-center justify-between mb-1">
-            <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 7 ｜ 返程日・成趣園與機場還車</span>
-            <span class="text-[10px] text-stone-400 font-medium">午間班機返台</span>
-          </div>
-          <h3 class="text-sm font-bold text-stone-900 leading-snug">licht 晨間咖啡 ➔ 水前寺成趣園（彈性）➔ 09:55 前機場還車返台</h3>
-          <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">回程為午間班機且適逢連假人潮，務必於 09:55 前加滿油完成還車，預留約 2 小時從容報到與免稅店採買。</p>
-        </div>
-
-        <!-- 當日自駕路線地圖概覽 -->
-        <div class="concrete-card rounded-2xl p-3.5 shadow-sm space-y-2.5 bg-[#FAF9F5] border border-stone-200/90">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[#2A4436] flex items-center gap-1.5"><span>🗺️</span> 今日自駕還車路線概覽</span>
-            <span class="text-[10px] text-stone-500 font-medium">約 22 km ｜ 縣道28號 35–40 分</span>
-          </div>
-          <div class="flex items-center gap-1.5 text-[11px] font-semibold text-stone-700 flex-wrap">
-            <span class="bg-emerald-100/80 text-emerald-900 px-2 py-0.5 rounded-md">07:45 市區退房</span>
-            <span class="text-stone-400 text-[10px]">➔ 15分 ➔</span>
-            <span class="bg-sky-100/80 text-sky-900 px-2 py-0.5 rounded-md">水前寺成趣園</span>
-            <span class="text-stone-400 text-[10px]">➔ 25分 ➔</span>
-            <span class="bg-amber-100/80 text-amber-900 px-2 py-0.5 rounded-md">機場加油站加滿</span>
-            <span class="text-stone-400 text-[10px]">➔ 09:55 ➔</span>
-            <span class="bg-rose-100/80 text-rose-900 px-2 py-0.5 rounded-md">09:55 門市還車 ➔ 航廈報到</span>
-          </div>
-          <div class="pt-1">
-            <a href="https://www.google.com/maps/dir/?api=1&origin=Kumamoto+Station&destination=Aso+Kumamoto+Airport&waypoints=Suizenji+Jojuen+Garden&travelmode=driving" target="_blank" class="w-full bg-[#354F40] active:scale-[0.98] text-white text-[11px] font-bold py-2 px-3 rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
-              <span>📍</span> 開啟 Day 7 Google Maps 還車路線
-            </a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">07:45 - 09:00</span>
-            <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">晨間外帶手沖 ｜ 湧泉庭園</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">licht coffeecakes 外帶 ➔ 水前寺成趣園 ＆ 出水神社</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">07:30 營業的站前老屋 <strong>licht coffeecakes</strong> 買杯手沖配磅蛋糕，08:15 抵達水前寺成趣園清晨散策並蓋出水神社御朱印（若想多睡會兒，也可跳過庭園直接 08:45 退房直奔機場）。</p>
-          <div class="flex gap-2 flex-wrap">
-            <a href="https://maps.google.com/?q=licht+coffeecakes+Kumamoto" target="_blank" class="bg-stone-100 active:scale-95 text-stone-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">📍 licht 咖啡</a>
-            <a href="https://maps.google.com/?q=Suizenji+Jojuen+Garden" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition">📍 水前寺成趣園</a>
-          </div>
-        </div>
-
-        <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-          <div class="flex items-center space-x-2 mb-2">
-            <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">09:35 - 10:05</span>
-            <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">加滿油還車 ｜ 連假提前報到</span>
-          </div>
-          <h4 class="text-base font-bold text-stone-900 mb-1">機場前加油站還車 ➔ 抵達熊本機場航廈報到</h4>
-          <p class="text-xs text-stone-600 leading-relaxed mb-3">09:35 前抵達機場旁加油站加滿（Regular 紅色油槍，保留收據），09:55 前完成還車並搭接駁車前往航廈辦理報到托運與免稅店採買，搭乘午間直飛班機返台。</p>
-          <a href="https://maps.google.com/?q=Aso+Kumamoto+Airport" target="_blank" class="bg-sky-50 active:scale-95 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-flex items-center gap-1">📍 阿蘇熊本機場導航</a>
-        </div>
-      </div>
-
-    </div>
-
-    <!-- ==================== 2. 航班租車分頁 ==================== -->
-    <div id="view-flight-car" class="main-view space-y-3.5 hidden">
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-        <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">航班進出節奏（隱藏真實日期與班次）</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1 mb-2">桃園 TPE ⇄ 阿蘇熊本 KMJ（直飛 7 日）</h3>
-        <div class="space-y-1.5 text-xs text-stone-600">
-          <p>• <strong>Day 1 去程（早去）：</strong>上午抵達熊本機場，預留約 1 小時通關與接駁取車。</p>
-          <p>• <strong>Day 7 回程（午回）：</strong>須於 09:55 前完成機場還車，起飛前 2 小時抵達航廈報到。</p>
-          <p class="text-[11px] text-stone-400 pt-1">※ 為保護個人隱私，詳細航班號與日期請見手機電子機票存檔。</p>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-        <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">全段自駕車輛資訊（一車到底）</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1 mb-2">Compact 緊湊型掀背車（Day 1 11:45 – Day 7 09:45）</h3>
-        <div class="space-y-2 text-xs text-stone-600 leading-relaxed">
-          <p>• <strong>取還車策略：</strong>熊本機場取車、機場還車，全程大行李放後車廂跟著走，免拖行李進市區門市換車。</p>
-          <p>• <strong>保險全包：</strong>務必勾選 CDW 免責補償 ＋ NOC 安心險免營業損失。</p>
-          <p>• <strong>ETC 設備：</strong>臨櫃加租實體 ETC 卡片（Day 6 日田回熊本走高速公路必備），還車刷卡結清通行費。</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== 3. 行前住宿分頁 (3區6晚分區配置・待定選飯店) ==================== -->
-    <div id="view-hotel" class="main-view space-y-3.5 hidden">
-      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-        <h4 class="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-          <span>🏨</span> 7 天 6 夜住宿分區規劃（不含溫泉・純住宿自由選）
-        </h4>
-        <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">全趟 6 晚採用「阿蘇 3 晚 ➔ 日田 2 晚 ➔ 熊本市區 1 晚」不走回頭路配置，免綁一泊二食，訂房鎖定後可直接更新飯店地標。</p>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 1 – Day 3（連住 3 晚）</span>
-          <span class="text-xs font-bold text-amber-700">飯店待定選</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">第一區：阿蘇地區（阿蘇站／內牧／南阿蘇）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed"><strong>選房方向：</strong>不泡湯可優先看 <strong>Fairfield by Marriott Kumamoto Aso（萬豪萬楓阿蘇）</strong>、草原木屋 Villa 或附免費平面車位的設計旅店，連住 3 晚省去搬行李。</p>
-        <div class="mt-3">
-          <a href="https://maps.google.com/?q=Fairfield+by+Marriott+Kumamoto+Aso" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 阿蘇站周邊參考位置</a>
-        </div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 4 – Day 5（連住 2 晚）</span>
-          <span class="text-xs font-bold text-amber-700">飯店待定選</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">第二區：水鄉日田（日田站／豆田町周邊）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed"><strong>選房方向：</strong>建議選日田站前商旅（如 Route-Inn Hita）或豆田町步行圈古民家／設計旅宿，Day 5 整天步行即可漫遊老街、酒造與吃鰻魚飯。</p>
-        <div class="mt-3">
-          <a href="https://maps.google.com/?q=Hita+Station" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 日田站周邊參考位置</a>
-        </div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-sky-50 text-sky-700 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6（僅住 1 晚）</span>
-          <span class="text-xs font-bold text-amber-700">飯店待定選</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">第三區：熊本市區（JR 熊本站前／辛島町／下通）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed"><strong>選房方向：</strong>推薦與車站共構且附立體停車場的 <strong>THE BLOSSOM KUMAMOTO</strong>，或路面電車沿線設計飯店，方便採買戰利品提回房間封箱。</p>
-        <div class="mt-3">
-          <a href="https://maps.google.com/?q=THE+BLOSSOM+KUMAMOTO" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 熊本站前參考位置</a>
-        </div>
-      </div>
-    </div>
-
-    <!-- ==================== 4. 美食購物分頁 ==================== -->
-    <div id="view-food-shop" class="main-view space-y-3.5 hidden">
-      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-        <h4 class="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-          <span>✨ 口袋名單全收錄</span> ｜ 阿蘇・黑川・日田・熊本美食地圖
-        </h4>
-        <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">已納入田樂燒、赤牛丼、老屋手沖、人氣烘焙與水果派，支援精準 Google 地圖一鍵導航。</p>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 2 ｜ 鄉土料理 ｜ 南阿蘇高森町</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">高森田樂保存會（高森田楽保存会）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.6★ (640則評價)。古民家圍地爐炭火慢烤特製味噌芋頭、豆腐與溪魚，參拜上色見熊野座神社後的絕佳午餐。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Takamori+Dengaku+Hozonkai" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 3 ｜ 阿蘇赤牛傳奇 ｜ 創業百年</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">いまきん食堂（Imakin 食堂 阿蘇赤牛丼）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.4★ (4,000+ 評價)。全阿蘇最知名的排隊傳奇赤牛丼，五分熟粉嫩赤牛肉片鋪滿整碗，中央打上溫泉蛋與特製味噌醬。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Imakin+Shokudo+Aso" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 4 ｜ 黑川老街現烤泡芙</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">パティスリー 麓（Patisserie Roku 脆皮泡芙）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.6★ 超高人氣。每天現烤出爐的酥脆波蘿泡芙外皮，咬開爆漿是冰涼濃醇的阿蘇小國澤西香草卡士達。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Patisserie+Roku+Kurokawa" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 4 ｜ 黑川散策小點</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">どら焼き家 どらどら ＆ 山吹色牛乳</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.5★ 傳統菓子。蓬鬆銅鑼燒裡夾入整顆 Q 彈麻糬大福與鮮奶餡，順手在旁邊雜貨店買一瓶金黃蓋「山吹色牛乳」。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=DoraDora+Kurokawa" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 どらどら 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 5 ｜ 百年名物 ｜ 水鄉日田</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">戶山鰻魚飯（戶山うなぎ）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">以日田純冽地下泉蓄養去土味，炭火現烤香脆蒲燒鰻魚飯。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Toyama+Unagi+Hita" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6 ｜ 米其林推薦 ｜ 熊本新市街</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">勝烈亭 新市街本店（鹿兒島六白黑豚）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.5★ (5,000+ 評價)。鹿兒島產頂級六白黑豚，金黃酥脆薄粉麵衣裹著鮮嫩多汁厚切里肌與菲力，高麗菜絲與白飯無限續加。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Katsuretsutei+Shinshigai+Kumamoto" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6 ｜ 精品咖啡 ｜ 熊本城下町</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">Gluck Coffee Spot</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.5★ (421則評價)。城下町古民家手沖名店，乾淨果香淺焙單品，必點招牌現烤紅豆奶油厚吐司。</p>
-        <div class="mt-3 flex gap-2">
-          <a href="https://maps.google.com/?q=Gluck+Coffee+Spot+Kumamoto" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition">📍 精準 Google 地標</a>
-          <a href="https://www.instagram.com/gluckcoffeespot/" target="_blank" class="bg-stone-100 text-stone-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition">店家 IG</a>
-        </div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6 ｜ 自家烘焙手沖 ｜ 熊本市區</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">Coffeedot</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.8★ (188則評價)。專業自家烘焙特化店，極簡低調黑灰風格，義式拉花極美、手沖豆單風味乾淨細緻。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Coffeedot+Kumamoto" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6 ｜ 水果塔專門 ｜ 熊本市區</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">Princess Tart Kumamoto</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.6★ (665則評價)。超人氣手作千層派皮水果塔，當季滿滿草莓、無花果、麝香葡萄，外帶回飯店吃極度享受。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Princess+Tart+Kumamoto" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6 備選 ｜ 烘焙早午餐 ｜ 熊本市區</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">flour + water 熊本</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.5★ (876則評價)。精緻歐式可頌麵包盤、純茶飲，以及入口即化的招牌空氣感舒芙蕾。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=flour+water+Kumamoto" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6 晚餐 ｜ 串燒居酒屋 ｜ 熊本市區</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">福雞（やきとり酒場 福鶏）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.7★ (54則評價)。平價道地的炭火燒鳥居酒屋，現烤醬烤雞皮、地雞串燒香氣撲鼻。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Yakitori+Fukudori+Kumamoto" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 7 晨間 ｜ 07:30 營業 ｜ JR 熊本站前</span>
-        <h3 class="text-base font-bold text-stone-900 mt-1">licht coffeecakes</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">4.6★ (267則評價)。位於熊本市西區春日（JR 熊本站前）的質感木造老屋，07:30 晨間即營業，招牌淺焙手沖咖啡配自製扎實磅蛋糕。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=licht+coffeecakes+Kumamoto" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-    </div>
-
-    <!-- ==================== 5. 必買伴手禮分頁 ==================== -->
-    <div id="view-souvenir" class="main-view space-y-3.5 hidden">
-      <div class="bg-white border border-stone-200 rounded-2xl p-3.5 shadow-sm">
-        <h4 class="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-          <span>✨</span> 阿蘇・日田・熊本 必買高評價伴手禮指南
-        </h4>
-        <p class="text-[11px] text-stone-500 mt-1 leading-relaxed">精選牧場三星奶香、小京都百年醬料羊羹、老字號銘菓與和栗甜點，支援精準地標一鍵導航。</p>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-blue-50 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 2–3 阿蘇 ｜ 世界三星認證鮮乳</span>
-          <span class="text-xs font-bold text-blue-600">無蛋低敏配方</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">阿部牧場「ASO MILK」乳牛手工曲奇餅乾</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">使用國際食品界米其林三星 ASO MILK 鮮乳製成，奶香醇厚、不加蛋配方，玻璃牛奶瓶裝與鐵盒造型極為可愛（「道の駅 阿蘇」或機場皆有）。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Michinoeki+Aso" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 道之驛 阿蘇導航</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 5 日田豆田町 ｜ 百年釀造老舖</span>
-          <span class="text-xs font-bold text-emerald-700">★ 4.6 深度老店</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">原次郎左衛門「鮎魚露（魚醬）＆ 彩虹彈珠汽水」</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">江戶時期傳承至今的釀造老舖。以純淨山泉水與天然香魚發酵釀造，無魚腥味且鮮美無比；店內限量繽紛玻璃瓶裝彈珠汽水極具辨識度。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Hara+Jirozaemon+Hita" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 5 水鄉日田 ｜ 國賓御用名點</span>
-          <span class="text-xs font-bold text-amber-700">明治24年創業</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">赤司日田羊羹本舖「栗羊羹 / 抹茶羊羹」</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">日田市長招待外賓指定高級點心，糖度恰如其分不膩喉，外層帶有些微脆糖結晶，配熱茶或手沖黑咖啡堪稱絕品。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Akashi+Hita+Yokan+Honpo" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 豆田町門市導航</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6–7 熊本 ｜ 老字號香梅</span>
-          <span class="text-xs font-bold text-amber-600">★ 4.8 高口碑</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">譽之陣太鼓 ＆ 武者返夾心派</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed"><strong>譽之陣太鼓：</strong>薄羊羹包覆 Q 彈求肥與十勝紅豆。<strong>武者返：</strong>折疊 100 層奶油酥皮包覆紫豆餡（熊本站 AMU PLAZA、機場免稅皆有）。</p>
-        <div class="mt-3 flex gap-2">
-          <a href="https://maps.google.com/?q=Okashi+no+Kobai+Kumamoto+Station" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 熊本站門市導航</a>
-          <a href="https://www.kobai.jp/" target="_blank" class="bg-stone-100 text-stone-600 text-xs font-semibold px-3 py-1.5 rounded-xl transition inline-block">品牌官網</a>
-        </div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-rose-50 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6–7 熊本 ｜ 熊本產和栗</span>
-          <span class="text-xs font-bold text-rose-600">日本零食大賞 No.1</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">福田屋 燒蒙布朗「栗千里」</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">100% 使用優質熊本產和栗泥烘烤，口感濕潤綿密、栗子香氣濃醇，獨立精緻小包裝適合分送。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=AMU+PLAZA+KUMAMOTO+Higo+Yokamon" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 熊本站 肥後好物市場</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-stone-100 text-stone-700 text-[10px] font-bold px-2 py-0.5 rounded-md">鹹香涮嘴 ｜ 熊本特產</span>
-          <span class="text-xs font-bold text-emerald-800">下酒佐茶神物</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">風雅卷（海苔裹烤堅果捲）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">頂級有明海紫菜海苔烘烤至酥脆，內層緊裹腰果、花生、醬油大豆與開心果，獨立長條小袋極度輕便好帶。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=AMU+PLAZA+KUMAMOTO+Higo+Yokamon" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 熊本站好物市場</a></div>
-      </div>
-
-      <div class="search-item concrete-card rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-start mb-1">
-          <span class="bg-amber-50 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-md">國民點心 ｜ 熊本名產</span>
-          <span class="text-xs font-bold text-amber-600">回購率極高</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">FUJIBAMBI 黑糖甜甜圈棒（ドーナツ棒）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">嚴選沖繩黑糖與國產小麥炸製，外酥內鬆軟不油膩，常溫保存期限長。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Fujibambi+Kumamoto+Station" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 門市地標</a></div>
-      </div>
-    </div>
-
-    <!-- ==================== 6. 御朱印地圖分頁 ==================== -->
-    <div id="view-goshuin" class="main-view space-y-3.5 hidden">
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-        <div class="flex items-center space-x-2 mb-2">
-          <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 2 ｜ 深山苔蘚</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">上色見熊野座神社（穿戶岩和紙御朱印）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">參道入口社務所領取單張和紙（書置き），帶有穿戶岩朱印，回飯店貼於帳本中。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Kamishikimi+Kumanoimasu+Shrine" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-        <div class="flex items-center space-x-2 mb-2">
-          <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 6 ｜ 熊本城下</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">加藤神社（手寫 直書き）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">入手專屬蛇之目紋御朱印帳或請神職人員現場題字落款，遠眺天守閣氣勢磅礡。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Kato+Shrine+Kumamoto" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-        <div class="flex items-center space-x-2 mb-2">
-          <span class="bg-emerald-50 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-md">Day 7 ｜ 圓滿結尾</span>
-        </div>
-        <h3 class="text-base font-bold text-stone-900">水前寺成趣園 出水神社（手寫）</h3>
-        <p class="text-xs text-stone-600 mt-1 leading-relaxed">隱身回遊式湧泉庭園中，字體清秀典雅，蓋有細川家九曜紋，為整趟旅程畫上完美句點。</p>
-        <div class="mt-3"><a href="https://maps.google.com/?q=Suizenji+Jojuen+Garden" target="_blank" class="bg-sky-50 text-sky-700 text-xs font-bold px-3 py-1.5 rounded-xl transition inline-block">📍 精準 Google 地標</a></div>
-      </div>
-    </div>
-
-    <!-- ==================== 7. 記帳分攤分頁 ==================== -->
-    <div id="view-accounting" class="main-view space-y-3.5 hidden">
-      <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-4 shadow-sm">
-        <div class="flex justify-between items-center text-xs opacity-80 mb-2">
-          <span>旅程總支出與匯率</span>
-          <span class="flex items-center gap-1">
-            匯率 JPY: <input type="number" step="0.001" id="rateInput" value="0.22" onchange="updateAccountingUI()" class="w-14 bg-white/10 text-white text-center rounded px-1 py-0.5 border border-white/20 focus:outline-none">
-          </span>
-        </div>
-        <div class="flex items-baseline justify-between mt-1">
+      <div class="spot-grid" id="spotGrid">
+        <!-- North Aso -->
+        <div class="spot-card" data-tags="north cafe">
           <div>
-            <div class="text-2xl font-black tracking-tight" id="totalJpy">¥0</div>
-            <div class="text-xs text-slate-300 mt-0.5" id="totalTwd">約 NT$ 0</div>
+            <div class="spot-meta"><span>北阿蘇・阿蘇市西町</span><span>手沖咖啡</span></div>
+            <div class="spot-name">aso coffee shop</div>
+            <div class="spot-hours">週二～日 08:00–20:00（週一休）</div>
+            <p class="spot-desc">營業時間長、評價極高的獨立咖啡館，早上八點就開，適合當作北阿蘇早晨第一杯咖啡。</p>
           </div>
-          <button onclick="toggleSettlementModal()" class="bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-sm transition">
-            結算明細 (誰補誰) ❯
-          </button>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=aso+coffee+shop+Kumamoto" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="north cafe">
+          <div>
+            <div class="spot-meta"><span>北阿蘇・草千里</span><span>景觀烘焙咖啡</span></div>
+            <div class="spot-name">Kusasenri Coffee Roastery</div>
+            <div class="spot-hours">每日 10:00–17:00</div>
+            <p class="spot-desc">位在草千里草原旁，走完草原步道後買杯自家烘焙咖啡看火山視野非常愜意。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Kusasenri+Coffee+Roastery" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="north cafe">
+          <div>
+            <div class="spot-meta"><span>北阿蘇・一之宮町三野</span><span>器皿與咖啡</span></div>
+            <div class="spot-name">サンノポタリー（器と珈琲焙煎所）</div>
+            <div class="spot-hours">週六～一 10:00–17:00（週二～五休）</div>
+            <p class="spot-desc">結合陶器選物與自家烘焙咖啡的靜謐空間，若行程調整有遇到週六～一營業日很值得造訪。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=%E3%82%B5%E3%83%B3%E3%83%8E%E3%83%9D%E3%82%BF%E3%83%AA%E3%83%BC+%E9%98%BF%E8%98%87" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="north bakery cafe">
+          <div>
+            <div class="spot-meta"><span>北阿蘇・門前町周邊</span><span>早晨烘焙與咖啡</span></div>
+            <div class="spot-name">AIÜEO</div>
+            <div class="spot-hours">週二～六 07:00–23:00／週日 07:00–17:00</div>
+            <p class="spot-desc">一早七點就開門的質感小店，適合早起出發看景前順路外帶咖啡與輕食。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=AI%C3%9CEO+Ichinomiyamachi+Miyaji+Aso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="north bakery">
+          <div>
+            <div class="spot-meta"><span>北阿蘇・內牧</span><span>在地麵包坊</span></div>
+            <div class="spot-name">Bakery Genki</div>
+            <div class="spot-hours">週二～日 09:00–18:00（週一休）</div>
+            <p class="spot-desc">內牧生活圈人氣烘焙坊，品項豐富、價格親切，適合買作隔天早餐或車上點心。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Bakery+Genki+Uchinomaki+Aso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="north bakery">
+          <div>
+            <div class="spot-meta"><span>北阿蘇・一之宮町宮地</span><span>老牌麵包店</span></div>
+            <div class="spot-name">Richmonde（リッチモンド）</div>
+            <div class="spot-hours">週二～六 07:00–19:30（週日、一休）</div>
+            <p class="spot-desc">早上七點即開門，04/28（三）或 04/29（四）退房往南阿蘇前順路採買剛剛好。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Richmonde+Ichinomiyamachi+Miyaji+Aso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="north bakery">
+          <div>
+            <div class="spot-meta"><span>北阿蘇・乙姬</span><span>森林系麵包</span></div>
+            <div class="spot-name">Bakery Works</div>
+            <div class="spot-hours">每日 10:30–16:00</div>
+            <p class="spot-desc">位在乙姬別墅林區的精緻烘焙小店，麵包口感紮實有麥香，下午四點前關門。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Bakery+Works+Otohime+Aso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="north bakery">
+          <div>
+            <div class="spot-meta"><span>北阿蘇・門前町</span><span>米點心與烘焙</span></div>
+            <div class="spot-name">komeko</div>
+            <div class="spot-hours">週四～二 10:00–17:00（週三休）</div>
+            <p class="spot-desc">阿蘇門前町商店街旁的米粉甜點與烘焙小鋪，無麩質口感清爽不甜膩（注意週三公休）。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=komeko+Ichinomiyamachi+Miyaji+Aso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="north food">
+          <div>
+            <div class="spot-meta"><span>北阿蘇・黑川</span><span>家庭洋食與定食</span></div>
+            <div class="spot-name">Nakata（なかた）</div>
+            <div class="spot-hours">週三～日 11:00–13:50、18:00–20:30</div>
+            <p class="spot-desc">阿蘇市區少數晚上有營業到 20:30 的優質食堂，Day 1 抵達阿蘇的晚餐好選擇。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Nakata+1351+Kurokawa+Aso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="north food">
+          <div>
+            <div class="spot-meta"><span>北阿蘇・永草</span><span>家常定食</span></div>
+            <div class="spot-name">ごはん屋OKAGE</div>
+            <div class="spot-hours">週日～三 11:00–14:00／週五六加開晚餐</div>
+            <p class="spot-desc">樸實溫暖的定食小店，菜色家常均衡，適合不想吃太重口味的午餐時段。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=%E3%81%94%E3%81%AF%E3%82%93%E5%B1%8BOKAGE+%E9%98%BF%E8%98%87" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <!-- South Aso -->
+        <div class="spot-card" data-tags="south bakery cafe">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・河陽</span><span>麵包＋咖啡空間</span></div>
+            <div class="spot-name">DACCO bread+cafe</div>
+            <div class="spot-hours">僅週二～五 11:00–17:00（六日一休）</div>
+            <p class="spot-desc">南阿蘇高評價烘焙咖啡店，氛圍極好；週末公休，建議排在 04/30（週五）造訪。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=DACCO+bread+cafe+Minamiaso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="south bakery">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・河陽</span><span>手作貝果專賣</span></div>
+            <div class="spot-name">Bagel · One</div>
+            <div class="spot-hours">週六～三 10:00–17:00（週四、五休）</div>
+            <p class="spot-desc">口味多樣的 Q 彈貝果店，週六日有營業！買回南阿蘇木屋當早餐或下午茶超適合。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Bagel+One+Minamiaso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="south bakery">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・河陽</span><span>老字號石窯麵包</span></div>
+            <div class="spot-name">MERUKORO PAN-KOUBOU（めるころ）</div>
+            <div class="spot-hours">週五～二 09:00–17:00（週三、四休）</div>
+            <p class="spot-desc">南阿蘇代表性歐式與鄉村麵包坊，歐包、吐司與甜點選擇豐富，04/30–05/02 連假期間都有開。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=MERUKORO+PAN-KOUBOU+Minamiaso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="south bakery">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・河陽</span><span>天然酵母硬歐包</span></div>
+            <div class="spot-name">天然酵母パンの店ラヴィ</div>
+            <div class="spot-hours">週五～三 09:30–16:00（週四休）</div>
+            <p class="spot-desc">專注天然酵母發酵的小型麵包店，麥香純粹耐嚼，適合喜歡歐式酸種／酵母麵包口感的人。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A9%E7%84%B6%E9%85%B5%E6%AF%8D%E3%83%91%E3%83%B3%E3%81%AE%E5%BA%97%E3%83%A9%E3%83%B4%E3%82%A3+%E5%8D%97%E9%98%BF%E8%98%87" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="south cafe">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・河陽</span><span>原木空間咖啡</span></div>
+            <div class="spot-name">丸太珈琲 MARUTA COFFEE 南阿蘇店</div>
+            <div class="spot-hours">每日 10:00–18:00</div>
+            <p class="spot-desc">原木建築搭配寬敞山景窗位，每日營業至 18:00，在南阿蘇下午想找地方坐下喝咖啡最穩的選擇。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=MARUTA+COFFEE+%E5%8D%97%E9%98%BF%E8%98%87" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="south cafe bakery">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・中松</span><span>香草與手作點心</span></div>
+            <div class="spot-name">Chamitsulle BAKES&amp;HERBS</div>
+            <div class="spot-hours">週六～一 10:00–17:00（週二～五休）</div>
+            <p class="spot-desc">結合香草茶飲與手作烘焙點心的田園小店，剛好在 05/01（六）、05/02（日）營業。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=Chamitsulle+BAKES+HERBS+Minamiaso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="south cafe bakery">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・久石</span><span>週末限定手作甜點</span></div>
+            <div class="spot-name">ai cafe Handmade snack store</div>
+            <div class="spot-hours">僅週六、日 11:00–17:00</div>
+            <p class="spot-desc">隱藏在久石一帶的手作點心咖啡小鋪，週六日限定營業，適合 05/01 慢活散步順訪。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=ai+cafe+Handmade+snack+store+Minamiaso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="south food">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・河陽</span><span>高評價在地創作料理</span></div>
+            <div class="spot-name">minaaso MARUDEN</div>
+            <div class="spot-hours">11:30–14:45、18:00–19:30（週三休）</div>
+            <p class="spot-desc">使用南阿蘇時令蔬果與在地食材的質感餐廳，建議提前預約，午餐與晚餐時段皆有開放。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=minaaso+MARUDEN+Minamiaso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="south food">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・河陽</span><span>山麓郷土定食</span></div>
+            <div class="spot-name">高原の華</div>
+            <div class="spot-hours">每日 11:00–15:00</div>
+            <p class="spot-desc">主打南阿蘇在地蔬菜與鄉土料理的午餐食堂，每日營業且位置順路，不需刻意排隊。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=%E9%AB%98%E5%8E%9F%E3%81%AE%E8%8F%AF+%E5%8D%97%E9%98%BF%E8%98%87" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
+        </div>
+
+        <div class="spot-card" data-tags="south food">
+          <div>
+            <div class="spot-meta"><span>南阿蘇・河陽</span><span>家常定食</span></div>
+            <div class="spot-name">OFUKURO-TEI（おふくろ亭）</div>
+            <div class="spot-hours">週三～一 12:00–14:00（週二休）</div>
+            <p class="spot-desc">名字就是「媽媽的味道」，提供簡單溫暖的午間家常套餐，適合不想吃大餐的中午。</p>
+          </div>
+          <a class="spot-link" href="https://www.google.com/maps/search/?api=1&query=OFUKURO-TEI+Minamiaso" target="_blank" rel="noopener">開啟 Google 地圖 ↗</a>
         </div>
       </div>
+    </section>
 
-      <div id="settlementCard" class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-        <h3 class="text-xs font-bold text-stone-900 mb-2.5 flex items-center justify-between">
-          <span class="flex items-center gap-1.5"><span>👥</span> 4 人即時收支差額</span>
-          <span class="text-[10px] text-stone-400 font-normal">正數代表應收，負數代表應補</span>
-        </h3>
-        <div id="membersBalanceList" class="grid grid-cols-2 gap-2 text-xs"></div>
+    <!-- Tab 3: Checklist -->
+    <section id="checklist" class="panel">
+      <div class="checklist-box">
+        <h3>訂房與黃金週執行檢核表（自動儲存在本機瀏覽器）</h3>
+        <label class="check-item"><input type="checkbox" data-key="c1" /><span><strong>北阿蘇 2 晚（04/27–04/29）</strong>：確認素泊まり（不含餐）、免費平面車位、可免費取消。</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c2" /><span><strong>南阿蘇 3 晚（04/29–05/02）</strong>：確認山林木屋／旅宿之廚房／微波爐／熱水壺配備，以及最晚 Check-in 時間。</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c3" /><span><strong>熊本市區 1 晚（05/02–05/03）</strong>：已訂妥子飼商店街附近住宿（附車位、可免費取消）；<strong>記得 05/01 前線上回傳護照／住宿名冊</strong>。</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c4" /><span><strong>租車預約</strong>：確認熊本取還車時間、ETC 卡加購（跑快速道路／新阿蘇大橋周邊順暢）、免責補償保險。</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c5" /><span><strong>04/29 下午進南阿蘇前超市大採買</strong>：買齊 04/30–05/01 連假期間的早餐麵包、咖啡豆、水果、優格與木屋晚餐食材。</span></label>
+        <label class="check-item"><input type="checkbox" data-key="c6" /><span><strong>出發前 3 天確認各店 IG 公告</strong>：南阿蘇獨立麵包與咖啡店在黃金週可能有臨時調整，出發前再看一眼官方 IG。</span></label>
       </div>
 
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200 space-y-3">
-        <h3 class="text-xs font-bold text-stone-900 flex items-center gap-1.5">
-          <span>➕</span> 記錄一筆支出（可自選分攤對象）
-        </h3>
-        <div class="space-y-2.5">
-          <input type="text" id="expenseTitle" placeholder="項目名稱（如：高森田樂午餐、水果塔）" class="w-full bg-stone-50 border border-stone-200 text-xs rounded-xl px-3 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-sky-500">
-          <div class="grid grid-cols-2 gap-2">
-            <div class="relative">
-              <span class="absolute left-3 top-2.5 text-xs text-stone-400">¥</span>
-              <input type="number" id="expenseAmount" placeholder="金額 (JPY)" class="w-full bg-stone-50 border border-stone-200 text-xs rounded-xl pl-6 pr-3 py-2.5 text-stone-800 placeholder-stone-400 focus:outline-none focus:border-sky-500">
-            </div>
-            <select id="expenseCategory" class="w-full bg-stone-50 border border-stone-200 text-xs rounded-xl px-2.5 py-2.5 text-stone-700 focus:outline-none focus:border-sky-500">
-              <option value="🍽️ 餐飲美食">🍽️ 餐飲美食</option>
-              <option value="🚗 交通加油">🚗 交通加油</option>
-              <option value="🎟️ 門票活動">🎟️ 門票活動</option>
-              <option value="🛍️ 購物採買">🛍️ 購物採買</option>
-              <option value="🏨 住宿費用">🏨 住宿費用</option>
-              <option value="📦 其它雜項">📦 其它雜項</option>
-            </select>
-          </div>
-
-          <div class="text-xs text-stone-700 pt-1">
-            <span class="font-bold text-stone-800">誰先代墊：</span>
-            <div class="grid grid-cols-4 gap-1.5 mt-1.5 text-center" id="payerSelector">
-              <label class="cursor-pointer"><input type="radio" name="payer" value="我" checked class="peer sr-only"><div class="py-1.5 rounded-lg border border-stone-200 peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 text-[11px] font-medium transition">我</div></label>
-              <label class="cursor-pointer"><input type="radio" name="payer" value="室友" class="peer sr-only"><div class="py-1.5 rounded-lg border border-stone-200 peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 text-[11px] font-medium transition">室友</div></label>
-              <label class="cursor-pointer"><input type="radio" name="payer" value="朋友A" class="peer sr-only"><div class="py-1.5 rounded-lg border border-stone-200 peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 text-[11px] font-medium transition">朋友A</div></label>
-              <label class="cursor-pointer"><input type="radio" name="payer" value="朋友B" class="peer sr-only"><div class="py-1.5 rounded-lg border border-stone-200 peer-checked:bg-sky-600 peer-checked:text-white peer-checked:border-sky-600 text-[11px] font-medium transition">朋友B</div></label>
-            </div>
-          </div>
-
-          <div class="text-xs text-stone-700 pt-1">
-            <div class="flex justify-between items-center mb-1.5">
-              <span class="font-bold text-stone-800">誰要分攤：</span>
-              <div class="space-x-2 text-[10px] text-sky-600">
-                <button type="button" onclick="setSplitMembers(['我', '室友', '朋友A', '朋友B'])">全選(4人)</button>
-                <button type="button" onclick="setSplitMembers(['我', '室友'])">我們這組(2人)</button>
-                <button type="button" onclick="setSplitMembers(['朋友A', '朋友B'])">朋友這組(2人)</button>
-              </div>
-            </div>
-            <div class="grid grid-cols-4 gap-1.5 text-center" id="splitSelector">
-              <label class="cursor-pointer"><input type="checkbox" value="我" checked class="split-checkbox peer sr-only"><div class="py-1.5 rounded-lg border border-stone-200 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 text-[11px] font-medium transition">我</div></label>
-              <label class="cursor-pointer"><input type="checkbox" value="室友" checked class="split-checkbox peer sr-only"><div class="py-1.5 rounded-lg border border-stone-200 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 text-[11px] font-medium transition">室友</div></label>
-              <label class="cursor-pointer"><input type="checkbox" value="朋友A" checked class="split-checkbox peer sr-only"><div class="py-1.5 rounded-lg border border-stone-200 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 text-[11px] font-medium transition">朋友A</div></label>
-              <label class="cursor-pointer"><input type="checkbox" value="朋友B" checked class="split-checkbox peer sr-only"><div class="py-1.5 rounded-lg border border-stone-200 peer-checked:bg-emerald-600 peer-checked:text-white peer-checked:border-emerald-600 text-[11px] font-medium transition">朋友B</div></label>
-            </div>
-          </div>
-
-          <button onclick="addExpense()" class="w-full bg-sky-600 active:scale-[0.98] text-white text-xs font-bold py-2.5 rounded-xl shadow-sm transition mt-1">儲存支出</button>
-        </div>
+      <div class="checklist-box">
+        <h3>隨手筆記（訂房代號、租車預約號、想買的咖啡豆）</h3>
+        <textarea id="tripMemo" class="memo-area" placeholder="輸入內容會自動保存在此裝置的瀏覽器中..."></textarea>
       </div>
-
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-        <div class="flex justify-between items-center mb-3">
-          <h3 class="text-xs font-bold text-stone-900 flex items-center gap-1.5"><span>🧾</span> 支出明細清單</h3>
-          <button onclick="clearAllExpenses()" class="text-[10px] text-stone-400 hover:text-rose-500">清空所有</button>
-        </div>
-        <div id="expenseList" class="space-y-2 text-xs"></div>
-      </div>
-    </div>
-
-    <!-- ==================== 8. 備忘清單分頁 ==================== -->
-    <div id="view-checklist" class="main-view space-y-3.5 hidden">
-      <div class="bg-white rounded-2xl p-4 shadow-sm border border-stone-200">
-        <h3 class="text-sm font-bold text-stone-900 mb-3 flex items-center gap-1.5">
-          <span>📋</span> 行前與黃金週自駕實務檢核表
-        </h3>
-        <div class="space-y-3 text-xs text-stone-700">
-          <label class="flex items-start space-x-2.5 cursor-pointer">
-            <input type="checkbox" class="mt-0.5 w-4 h-4 rounded text-sky-600 border-stone-300 focus:ring-0">
-            <span><strong>三大證件正本：</strong>台灣駕照正本＋監理所日文譯本正本＋護照</span>
-          </label>
-          <label class="flex items-start space-x-2.5 cursor-pointer">
-            <input type="checkbox" class="mt-0.5 w-4 h-4 rounded text-sky-600 border-stone-300 focus:ring-0">
-            <span><strong>租車保險全包：</strong>Day 1 11:45 取車 ～ Day 7 09:45 還車，含 CDW ＋ NOC 安心包</span>
-          </label>
-          <label class="flex items-start space-x-2.5 cursor-pointer">
-            <input type="checkbox" class="mt-0.5 w-4 h-4 rounded text-sky-600 border-stone-300 focus:ring-0">
-            <span><strong>ETC 卡加租：</strong>取車臨櫃加租，Day 6 日田走大分道／九州道回熊本必用</span>
-          </label>
-          <label class="flex items-start space-x-2.5 cursor-pointer">
-            <input type="checkbox" class="mt-0.5 w-4 h-4 rounded text-sky-600 border-stone-300 focus:ring-0">
-            <span><strong>隨身物品：</strong>空水瓶（Day 1 白川水源裝名水）、御朱印帳（Day 2/6/7 收集）</span>
-          </label>
-          <label class="flex items-start space-x-2.5 cursor-pointer">
-            <input type="checkbox" class="mt-0.5 w-4 h-4 rounded text-sky-600 border-stone-300 focus:ring-0">
-            <span><strong>黃金週返程把關：</strong>Day 7 早上 09:55 前加滿油還車，預留 2 小時給連假報到安檢</span>
-          </label>
-        </div>
-      </div>
-    </div>
-
+    </section>
   </main>
 
   <script>
-    function switchMainTab(tabId) {
-      document.querySelectorAll('.main-view').forEach(el => el.classList.add('hidden'));
-      document.getElementById('view-' + tabId).classList.remove('hidden');
-
-      document.querySelectorAll('.main-tab').forEach(btn => {
-        btn.classList.remove('active-main-tab');
-        btn.classList.add('text-stone-600');
+    // Tab switching
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.panel');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        panels.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
       });
-      const activeBtn = document.getElementById('main-tab-' + tabId);
-      activeBtn.classList.add('active-main-tab');
-      activeBtn.classList.remove('text-stone-600');
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function switchDay(dayId) {
-      document.querySelectorAll('.day-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById('day-content-' + dayId).classList.remove('hidden');
-
-      document.querySelectorAll('.day-tab').forEach(btn => {
-        btn.classList.remove('active-day-tab');
-      });
-      document.getElementById('day-tab-' + dayId).classList.add('active-day-tab');
-      if (typeof renderTripProgress === 'function') renderTripProgress(dayId);
-
-      window.scrollTo({ top: 120, behavior: 'smooth' });
-    }
-
-    function toggleDetails(id) {
-      const el = document.getElementById(id);
-      if (el.classList.contains('hidden')) {
-        el.classList.remove('hidden');
-      } else {
-        el.classList.add('hidden');
-      }
-    }
-
-    function handleSearch() {
-      const query = document.getElementById('searchInput').value.toLowerCase().trim();
-      const items = document.querySelectorAll('.search-item');
-
-      if (!query) {
-        items.forEach(el => el.style.display = 'block');
-        return;
-      }
-
-      items.forEach(el => {
-        const text = el.innerText.toLowerCase();
-        if (text.includes(query)) {
-          el.style.display = 'block';
-        } else {
-          el.style.display = 'none';
-        }
-      });
-    }
-
-    function getLocation() {
-      const status = document.getElementById('geo-status');
-      if (navigator.geolocation) {
-        status.innerText = "定位中，請稍候...";
-        navigator.geolocation.getCurrentPosition(
-          (pos) => {
-            status.innerText = `緯度: ${pos.coords.latitude.toFixed(4)}, 經度: ${pos.coords.longitude.toFixed(4)} (定位成功)`;
-          },
-          (err) => {
-            status.innerText = "無法取得位置 (請確認手機已開啟定位權限)";
-          }
-        );
-      } else {
-        status.innerText = "您的瀏覽器不支援定位功能";
-      }
-    }
-
-    
-    // 記帳進階本地儲存與多維度分攤運算
-    const ALL_MEMBERS = ['我', '室友', '朋友A', '朋友B'];
-    let expenses = JSON.parse(localStorage.getItem('kyushu_expenses_v2') || '[]');
-
-    function saveExpenses() {
-      localStorage.setItem('kyushu_expenses_v2', JSON.stringify(expenses));
-      updateAccountingUI();
-    }
-
-    function setSplitMembers(members) {
-      document.querySelectorAll('.split-checkbox').forEach(cb => {
-        cb.checked = members.includes(cb.value);
-      });
-    }
-
-    function addExpense() {
-      const title = document.getElementById('expenseTitle').value.trim();
-      const amount = parseFloat(document.getElementById('expenseAmount').value);
-      const category = document.getElementById('expenseCategory').value;
-      const payer = document.querySelector('input[name="payer"]:checked').value;
-      
-      const splitWith = [];
-      document.querySelectorAll('.split-checkbox:checked').forEach(cb => {
-        splitWith.push(cb.value);
-      });
-
-      if (!title || isNaN(amount) || amount <= 0) {
-        alert('請輸入有效的項目名稱與金額');
-        return;
-      }
-
-      if (splitWith.length === 0) {
-        alert('請至少勾選一位分攤此筆費用的人員');
-        return;
-      }
-
-      expenses.unshift({
-        id: Date.now(),
-        title: title,
-        amount: amount,
-        category: category,
-        payer: payer,
-        splitWith: splitWith,
-        date: new Date().toLocaleDateString('zh-TW', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-      });
-
-      document.getElementById('expenseTitle').value = '';
-      document.getElementById('expenseAmount').value = '';
-      setSplitMembers(ALL_MEMBERS); // 恢復預設全選
-      saveExpenses();
-    }
-
-    function deleteExpense(id) {
-      expenses = expenses.filter(item => item.id !== id);
-      saveExpenses();
-    }
-
-    function clearAllExpenses() {
-      if (confirm('確定要清空所有記帳記錄嗎？')) {
-        expenses = [];
-        saveExpenses();
-      }
-    }
-
-    function updateAccountingUI() {
-      const rate = parseFloat(document.getElementById('rateInput').value) || 0.22;
-      const totalJpy = expenses.reduce((sum, item) => sum + item.amount, 0);
-      const totalTwd = Math.round(totalJpy * rate);
-
-      document.getElementById('totalJpy').innerText = `¥ ${totalJpy.toLocaleString()}`;
-      document.getElementById('totalTwd').innerText = `約 NT$ ${totalTwd.toLocaleString()}`;
-
-      // 計算各成員收支淨額
-      const paidMap = { '我': 0, '室友': 0, '朋友A': 0, '朋友B': 0 };
-      const oweMap = { '我': 0, '室友': 0, '朋友A': 0, '朋友B': 0 };
-
-      expenses.forEach(item => {
-        // 先付者加上全部金額
-        paidMap[item.payer] = (paidMap[item.payer] || 0) + item.amount;
-
-        // 依參與人數平分應付金額
-        const perShare = item.amount / item.splitWith.length;
-        item.splitWith.forEach(m => {
-          oweMap[m] = (oweMap[m] || 0) + perShare;
-        });
-      });
-
-      const balanceContainer = document.getElementById('membersBalanceList');
-      balanceContainer.innerHTML = ALL_MEMBERS.map(m => {
-        const netJpy = Math.round(paidMap[m] - oweMap[m]);
-        const netTwd = Math.round(netJpy * rate);
-        const isPositive = netJpy >= 0;
-        const colorClass = isPositive ? 'text-emerald-600 bg-emerald-50 border-emerald-100' : 'text-rose-600 bg-rose-50 border-rose-100';
-        const label = isPositive ? '應收' : '應補';
-
-        return `
-          <div class="p-2.5 rounded-xl border ${colorClass}">
-            <div class="flex justify-between items-center font-bold">
-              <span>${m}</span>
-              <span class="text-[10px] px-1.5 py-0.5 rounded ${isPositive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}">${label}</span>
-            </div>
-            <div class="mt-1 font-black text-sm">${isPositive ? '+' : ''}¥${netJpy.toLocaleString()}</div>
-            <div class="text-[10px] opacity-75">${isPositive ? '+' : ''}NT$ ${netTwd.toLocaleString()}</div>
-          </div>
-        `;
-      }).join('');
-
-      // 渲染明細清單
-      const listContainer = document.getElementById('expenseList');
-      if (expenses.length === 0) {
-        listContainer.innerHTML = '<div class="text-stone-400 text-center py-6 text-xs">目前尚無記帳記錄，點上方開始記帳</div>';
-        return;
-      }
-
-      listContainer.innerHTML = expenses.map(item => {
-        const splitText = item.splitWith.length === ALL_MEMBERS.length ? '全員4人' : item.splitWith.join(', ');
-        return `
-          <div class="flex items-center justify-between p-2.5 rounded-xl bg-stone-50 border border-stone-100">
-            <div>
-              <div class="font-bold text-stone-800">${item.title}</div>
-              <div class="text-[10px] text-stone-400 mt-0.5">${item.category} ｜ ${item.date}</div>
-              <div class="text-[10px] text-sky-700 mt-0.5 font-medium">代墊: <strong>${item.payer}</strong> ｜ 分攤: ${splitText}</div>
-            </div>
-            <div class="flex items-center gap-3">
-              <div class="text-right">
-                <div class="font-bold text-stone-900">¥${item.amount.toLocaleString()}</div>
-                <div class="text-[10px] text-stone-500">NT$${Math.round(item.amount * rate).toLocaleString()}</div>
-              </div>
-              <button onclick="deleteExpense(${item.id})" class="text-stone-300 hover:text-rose-500 text-sm px-1">✕</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      updateAccountingUI();
     });
 
-
-    // 開啟結算明細彈窗
-    function toggleSettlementModal() {
-      const modal = document.getElementById('settlementModal');
-      if (modal.classList.contains('hidden')) {
-        renderSettlementTransfers();
-        modal.classList.remove('hidden');
-      } else {
-        modal.classList.add('hidden');
-      }
-    }
-
-    // 計算最佳找零轉帳路徑 (誰直接給誰多少錢)
-    function renderSettlementTransfers() {
-      const rate = parseFloat(document.getElementById('rateInput').value) || 0.22;
-      const paidMap = { '我': 0, '室友': 0, '朋友A': 0, '朋友B': 0 };
-      const oweMap = { '我': 0, '室友': 0, '朋友A': 0, '朋友B': 0 };
-
-      expenses.forEach(item => {
-        paidMap[item.payer] = (paidMap[item.payer] || 0) + item.amount;
-        const perShare = item.amount / item.splitWith.length;
-        item.splitWith.forEach(m => {
-          oweMap[m] = (oweMap[m] || 0) + perShare;
+    // Spot filtering
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const spotCards = document.querySelectorAll('.spot-card');
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        const filter = chip.dataset.filter;
+        spotCards.forEach(card => {
+          const tags = card.dataset.tags.split(' ');
+          card.style.display = (filter === 'all' || tags.includes(filter)) ? 'flex' : 'none';
         });
       });
+    });
 
-      // 淨額：正數為應收(債權人)，負數為應付(債務人)
-      let creditors = [];
-      let debtors = [];
-
-      ALL_MEMBERS.forEach(m => {
-        const net = Math.round(paidMap[m] - oweMap[m]);
-        if (net > 0) {
-          creditors.push({ name: m, amount: net });
-        } else if (net < 0) {
-          debtors.push({ name: m, amount: -net });
-        }
+    // LocalStorage for Checklist & Memo
+    const checkboxes = document.querySelectorAll('.check-item input[type="checkbox"]');
+    checkboxes.forEach(cb => {
+      const key = 'kyushu2027_' + cb.dataset.key;
+      if (localStorage.getItem(key) === '1') {
+        cb.checked = true;
+        cb.closest('.check-item').classList.add('done');
+      }
+      cb.addEventListener('change', () => {
+        localStorage.setItem(key, cb.checked ? '1' : '0');
+        cb.closest('.check-item').classList.toggle('done', cb.checked);
       });
+    });
 
-      const transfers = [];
-      let cIdx = 0;
-      let dIdx = 0;
-
-      while (cIdx < creditors.length && dIdx < debtors.length) {
-        const c = creditors[cIdx];
-        const d = debtors[dIdx];
-        const settleAmount = Math.min(c.amount, d.amount);
-
-        if (settleAmount > 0) {
-          transfers.push({
-            from: d.name,
-            to: c.name,
-            jpy: settleAmount,
-            twd: Math.round(settleAmount * rate)
-          });
-        }
-
-        c.amount -= settleAmount;
-        d.amount -= settleAmount;
-
-        if (c.amount === 0) cIdx++;
-        if (d.amount === 0) dIdx++;
-      }
-
-      const container = document.getElementById('transferList');
-      if (transfers.length === 0) {
-        container.innerHTML = '<div class="text-stone-400 text-center py-6 text-xs font-medium">目前帳目完全平衡，無人需要補款！</div>';
-        return;
-      }
-
-      container.innerHTML = transfers.map(t => `
-        <div class="flex items-center justify-between p-3 rounded-xl bg-sky-50/70 border border-sky-100">
-          <div class="flex items-center gap-2">
-            <span class="font-bold text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-xs">${t.from}</span>
-            <span class="text-stone-400 text-xs">➔ 應給 ➔</span>
-            <span class="font-bold text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded text-xs">${t.to}</span>
-          </div>
-          <div class="text-right">
-            <div class="font-black text-sky-900 text-sm">¥${t.jpy.toLocaleString()}</div>
-            <div class="text-[10px] text-stone-500 font-semibold">NT$ ${t.twd.toLocaleString()}</div>
-          </div>
-        </div>
-      `).join('');
-    }
-
-
-    // 自駕車與公路動畫暫停/播放控制
-    let isCarRunning = true;
-    function toggleCarAnimation() {
-      const header = document.getElementById('stageHeader');
-      const icon = document.getElementById('animIcon');
-      const text = document.getElementById('animText');
-      
-      if (isCarRunning) {
-        header.classList.add('animation-paused');
-        icon.innerText = "▶";
-        text.innerText = "播放動態";
-        isCarRunning = false;
-      } else {
-        header.classList.remove('animation-paused');
-        icon.innerText = "⏸";
-        text.innerText = "暫停動態";
-        isCarRunning = true;
-      }
-    }
-
-
-    // 行程打卡：狀態保存在這台裝置的瀏覽器，不會上傳
-    const TRIP_CHECK_KEY = 'kyushu_trip_check_7d_v1';
-    function getTripChecks() {
-      try { return JSON.parse(localStorage.getItem(TRIP_CHECK_KEY) || '{}'); }
-      catch (e) { return {}; }
-    }
-    function saveTripChecks(data) {
-      try { localStorage.setItem(TRIP_CHECK_KEY, JSON.stringify(data)); } catch (e) {}
-    }
-    function initTripInteractions() {
-      const dayTabs = document.querySelector('#day-tab-d1')?.parentElement?.parentElement;
-      if (dayTabs && !document.getElementById('tripProgressPanel')) {
-        const panel = document.createElement('section');
-        panel.id = 'tripProgressPanel';
-        panel.className = 'trip-progress-panel rounded-2xl px-4 py-3 shadow-sm';
-        panel.innerHTML = `
-          <div class="flex items-center justify-between gap-3">
-            <div>
-              <div class="text-[10px] tracking-[.16em] font-bold text-stone-400">YOUR TRIP, AT YOUR PACE</div>
-              <div class="mt-1 text-sm font-bold text-stone-800"><span id="tripProgressTitle">今天的旅行進度</span></div>
-            </div>
-            <div class="text-right shrink-0"><span id="tripProgressCount" class="text-lg font-black text-[#64765b]">0/0</span><div class="text-[10px] text-stone-400">個行程已完成</div></div>
-          </div>
-          <div class="trip-progress-track mt-3"><div id="tripProgressFill" class="trip-progress-fill"></div></div>
-          <div class="flex items-center justify-between mt-2 gap-3"><p id="tripProgressHint" class="text-[10px] text-stone-500">走到哪，就打卡到哪。不需要趕進度。</p><button type="button" id="tripResetDay" class="text-[10px] font-semibold text-stone-400 underline underline-offset-2">重設今天</button></div>`;
-        dayTabs.insertAdjacentElement('afterend', panel);
-        document.getElementById('tripResetDay').addEventListener('click', () => {
-          const active = document.querySelector('.day-tab.active-day-tab');
-          const dayId = active?.id?.replace('day-tab-', '') || 'd1';
-          const checks = getTripChecks();
-          document.querySelectorAll(`#day-content-${dayId} .search-item`).forEach((card, i) => delete checks[`${dayId}-${i}`]);
-          saveTripChecks(checks);
-          renderTripProgress(dayId);
-        });
-      }
-      document.querySelectorAll('.day-section').forEach(section => {
-        const dayId = section.id.replace('day-content-', '');
-        section.querySelectorAll('.search-item').forEach((card, i) => {
-          const key = `${dayId}-${i}`;
-          if (card.querySelector('.stop-check')) return;
-          const row = document.createElement('div');
-          row.className = 'flex justify-end mt-3 pt-2 border-t border-stone-100/90';
-          const btn = document.createElement('button');
-          btn.type = 'button'; btn.className = 'stop-check rounded-full px-3 py-1.5 text-[10px] font-bold inline-flex items-center gap-1.5';
-          btn.dataset.stopKey = key;
-          btn.innerHTML = '<span class="check-symbol">○</span><span class="check-label">標記為已完成</span>';
-          btn.setAttribute('aria-pressed', 'false');
-          btn.addEventListener('click', () => {
-            const checks = getTripChecks();
-            checks[key] = !checks[key];
-            saveTripChecks(checks);
-            applyStopState(card, btn, !!checks[key]);
-            renderTripProgress(dayId);
-          });
-          row.appendChild(btn); card.appendChild(row);
-          applyStopState(card, btn, !!getTripChecks()[key]);
-        });
-      });
-      renderTripProgress(document.querySelector('.day-tab.active-day-tab')?.id?.replace('day-tab-', '') || 'd1');
-    }
-    function applyStopState(card, btn, done) {
-      btn.classList.toggle('is-done', done);
-      btn.setAttribute('aria-pressed', String(done));
-      btn.querySelector('.check-symbol').textContent = done ? '✓' : '○';
-      btn.querySelector('.check-label').textContent = done ? '已完成 · 點擊取消' : '標記為已完成';
-      card.classList.toggle('stop-is-done', done);
-    }
-    function renderTripProgress(dayId) {
-      const section = document.getElementById(`day-content-${dayId}`);
-      if (!section) return;
-      const cards = [...section.querySelectorAll('.search-item')];
-      const checks = getTripChecks();
-      const done = cards.filter((_, i) => !!checks[`${dayId}-${i}`]).length;
-      const title = document.querySelector(`#day-tab-${dayId} div:nth-child(2)`)?.textContent?.trim() || dayId.toUpperCase();
-      const count = document.getElementById('tripProgressCount');
-      const fill = document.getElementById('tripProgressFill');
-      const titleEl = document.getElementById('tripProgressTitle');
-      const hint = document.getElementById('tripProgressHint');
-      if (!count || !fill || !titleEl) return;
-      count.textContent = `${done}/${cards.length}`;
-      fill.style.width = `${cards.length ? done / cards.length * 100 : 0}%`;
-      titleEl.textContent = `${dayId.toUpperCase()} · ${title} 的旅行進度`;
-      hint.textContent = done === cards.length && cards.length ? '今天的清單完成了。剩下的時間，留給意外發現。' : done ? '很棒，慢慢來。行程是參考，不是任務。' : '走到哪，就打卡到哪。不需要趕進度。';
-    }
-    document.addEventListener('DOMContentLoaded', initTripInteractions);
-
-
-    // 隱私通行碼鎖定邏輯（預設密碼：2027，解鎖後自動記憶於此裝置瀏覽器）
-    const PASSCODE_VALUE = '2027';
-    const PASSCODE_STORAGE_KEY = 'kyushu_guide_unlocked_v1';
-    let currentPin = '';
-
-    function checkUnlockStatus() {
-      const overlay = document.getElementById('privacyLockOverlay');
-      if (!overlay) return;
-      if (localStorage.getItem(PASSCODE_STORAGE_KEY) === 'true') {
-        overlay.classList.add('hidden');
-      }
-    }
-
-    function updatePinDots() {
-      const dots = document.querySelectorAll('#pinDots span');
-      dots.forEach((dot, idx) => {
-        if (idx < currentPin.length) {
-          dot.classList.add('bg-emerald-400', 'border-emerald-400', 'scale-110');
-          dot.classList.remove('border-stone-500');
-        } else {
-          dot.classList.remove('bg-emerald-400', 'border-emerald-400', 'scale-110');
-          dot.classList.add('border-stone-500');
-        }
-      });
-    }
-
-    function pressPin(digit) {
-      if (currentPin.length >= 4) return;
-      document.getElementById('pinErrorMsg').innerText = '';
-      currentPin += digit;
-      updatePinDots();
-
-      if (currentPin.length === 4) {
-        if (currentPin === PASSCODE_VALUE) {
-          localStorage.setItem(PASSCODE_STORAGE_KEY, 'true');
-          const overlay = document.getElementById('privacyLockOverlay');
-          overlay.style.opacity = '0';
-          setTimeout(() => {
-            overlay.classList.add('hidden');
-            overlay.style.opacity = '1';
-          }, 250);
-          currentPin = '';
-          updatePinDots();
-        } else {
-          const card = document.getElementById('lockCard');
-          document.getElementById('pinErrorMsg').innerText = '通行碼錯誤，請再試一次';
-          card.classList.remove('shake-error');
-          void card.offsetWidth;
-          card.classList.add('shake-error');
-          setTimeout(() => {
-            currentPin = '';
-            updatePinDots();
-          }, 350);
-        }
-      }
-    }
-
-    function clearPin() {
-      currentPin = '';
-      document.getElementById('pinErrorMsg').innerText = '';
-      updatePinDots();
-    }
-
-    function backspacePin() {
-      currentPin = currentPin.slice(0, -1);
-      document.getElementById('pinErrorMsg').innerText = '';
-      updatePinDots();
-    }
-
-    function lockGuideNow() {
-      localStorage.removeItem(PASSCODE_STORAGE_KEY);
-      currentPin = '';
-      updatePinDots();
-      document.getElementById('pinErrorMsg').innerText = '';
-      document.getElementById('privacyLockOverlay').classList.remove('hidden');
-    }
-
-    document.addEventListener('DOMContentLoaded', checkUnlockStatus);
-
+    const memo = document.getElementById('tripMemo');
+    memo.value = localStorage.getItem('kyushu2027_memo') || '';
+    memo.addEventListener('input', () => {
+      localStorage.setItem('kyushu2027_memo', memo.value);
+    });
   </script>
-
-  <!-- 結算轉帳路徑 Modal 彈窗 -->
-  <div id="settlementModal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 transition">
-    <div class="bg-white w-full max-w-md rounded-t-[28px] sm:rounded-2xl p-5 shadow-2xl max-h-[85vh] overflow-y-auto space-y-4 animate-slide-up">
-      <div class="flex justify-between items-center border-b border-stone-100 pb-3">
-        <div>
-          <h3 class="text-base font-black text-stone-900 flex items-center gap-1.5">
-            <span>🤝</span> 最終結算指引（誰補誰）
-          </h3>
-          <p class="text-[11px] text-stone-400 mt-0.5">系統已自動計算出「轉帳次數最少」的找零方案</p>
-        </div>
-        <button onclick="toggleSettlementModal()" class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center text-stone-500 font-bold active:scale-95">✕</button>
-      </div>
-
-      <div id="transferList" class="space-y-2.5">
-        <!-- 動態渲染誰給誰多少錢 -->
-      </div>
-
-      <div class="pt-2">
-        <button onclick="toggleSettlementModal()" class="w-full bg-stone-900 text-white font-bold text-xs py-3 rounded-xl active:scale-98 transition shadow-sm">
-          知道了，關閉
-        </button>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
